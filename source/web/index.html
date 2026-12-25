@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream Chat</title>
+<style>
+/*{{font}}*/
+/*{{style.css}}*/
+</style>
+</head>
+<body data-size="2">
+<div id="feed"></div>
+<div id="empty">
+  <h1>Waiting for chat</h1>
+  <div id="sources"></div>
+  <div id="hint">Press OK on the remote for settings.</div>
+</div>
+<div id="status"></div>
+<div id="follow"></div>
+<div id="big"></div>
+<div id="menu" hidden>
+  <h2>Settings</h2>
+  <div id="rows"></div>
+  <p>Left and right to change. Back to close.</p>
+</div>
+<div id="toast"></div>
+<script type="text/plain" id="side-kick">/*{{side-kick.js}}*/</script>
+<script type="text/plain" id="side-youtube">/*{{side-youtube.js}}*/</script>
+<script type="text/plain" id="side-tiktok">/*{{side-tiktok.js}}*/</script>
+<script>
+var VERSION = /*{{version}}*/0;
+/*{{logic.js}}*/
+/*{{app.js}}*/
+</script>
+</body>
+</html>

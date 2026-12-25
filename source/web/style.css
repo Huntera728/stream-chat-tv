@@ -1,0 +1,82 @@
+/* Stream Chat for TV. Colours and lettering follow the LynxsTv stream overlay.
+   Everything is sized in vw so it looks the same on a 1080p or 4K TV. */
+:root{
+  --ink:#07070d; --panel:#14101f; --line:#2b2440; --text:#f3f2f7; --soft:#b9b4c9; --gold:#ffb21e;
+  --twitch:#9146ff; --kick:#53fc18; --youtube:#ff0033; --tiktok:#25f4ee;
+  --fs:2.6vw;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text)}
+body{font:500 var(--fs)/1.32 Roboto,"Noto Sans",sans-serif}
+body[data-size="1"]{--fs:2.05vw}
+body[data-size="2"]{--fs:2.6vw}
+body[data-size="3"]{--fs:3.3vw}
+body[data-size="4"]{--fs:4.2vw}
+[hidden]{display:none!important}
+
+.twitch{--c:var(--twitch);--on:#fff}
+.kick{--c:var(--kick);--on:#07070d}
+.youtube{--c:var(--youtube);--on:#fff}
+.tiktok{--c:var(--tiktok);--on:#07070d}
+
+/* ---- the feed: newest at the bottom, inside the TV-safe area ---- */
+#feed{position:absolute;left:4vw;right:4vw;top:0;bottom:4.5vh;overflow:hidden;
+  display:flex;flex-direction:column}
+#feed::before{content:"";flex:1 0 5vh}
+.m{display:grid;grid-template-columns:4.7em 1fr;padding:.17em 0;flex:none;opacity:.74}
+.m:nth-last-child(-n+5){opacity:1}
+.tag{font:400 .62em/1.72 "Russo One",Roboto,sans-serif;width:6.2em;height:1.72em;margin-top:.2em;
+  text-align:center;border-radius:.28em;background:var(--c);color:var(--on)}
+.say{min-width:0;overflow-wrap:anywhere}
+.who{font-weight:800;color:#fff;margin-right:.2em}
+.role{font-weight:700;font-size:.62em;color:var(--gold);margin-right:.7em}
+.paid{font-weight:800;color:#07070d;background:var(--gold);border-radius:.25em;padding:0 .35em;margin-right:.45em}
+.e{height:1.45em;width:auto;vertical-align:-.36em;margin:0 .08em}
+.m.note .say{color:var(--soft)}
+.m.note .who{color:var(--gold)}
+
+/* ---- before the first message ---- */
+#empty{position:absolute;left:8vw;right:8vw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+#empty h1{font:400 5.4vw/1.1 "Russo One",Roboto,sans-serif;color:#fff;margin-bottom:.55em}
+.src{display:flex;align-items:center;font-size:2.6vw;padding:.42em 0;color:var(--soft)}
+.src b{font:400 .8em/1.8 "Russo One",Roboto,sans-serif;width:6.2em;text-align:center;border-radius:.28em;
+  background:var(--c);color:var(--on);margin-right:1em;flex:none}
+.src.ok span{color:#fff}
+#hint{margin-top:1.6em;font-size:2vw;color:var(--soft)}
+
+/* ---- small line that only shows while something isn't connected ---- */
+#status{position:absolute;right:4vw;top:4vh;display:flex;flex-direction:column;align-items:flex-end}
+#status div{font-size:1.75vw;line-height:1.3;color:var(--text);background:var(--panel);border-radius:.4em;
+  padding:.35em .8em .35em .6em;margin-bottom:.4em;display:flex;align-items:center}
+#status div::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:.6em}
+
+/* ---- follow: small and quiet, in the corner ---- */
+#follow{position:absolute;right:4vw;top:4vh;font-size:2vw;line-height:1.3;color:var(--text);background:var(--panel);
+  border:.12em solid var(--line);border-radius:2em;padding:.45em 1.1em .45em .8em;display:flex;align-items:center;
+  opacity:0;transform:translateY(-1vh);transition:opacity .35s,transform .35s;z-index:3}
+#follow::before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--c);margin-right:.65em}
+#follow.on{opacity:1;transform:none}
+
+/* ---- sub, gift, raid: a full-width band you can't miss ---- */
+#big{position:absolute;left:0;right:0;top:0;min-height:31vh;padding:5.5vh 5vw 4vh;background:var(--c);color:var(--on);
+  display:flex;flex-direction:column;justify-content:center;transform:translateY(-104%);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1);z-index:4;border-bottom:.9vh solid var(--ink)}
+#big.on{transform:none}
+#big .n{font:400 8vw/1.02 "Russo One",Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#big .d{font-size:3.7vw;line-height:1.2;font-weight:700;margin-top:.3em}
+
+/* ---- settings ---- */
+#menu{position:absolute;left:0;top:0;bottom:0;width:58vw;background:var(--panel);padding:6vh 3vw 5vh 4vw;z-index:5;
+  display:flex;flex-direction:column}
+#menu h2{font:400 3.4vw/1.1 "Russo One",Roboto,sans-serif;margin-bottom:3vh}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:2.15vw;line-height:1.2;
+  padding:1.45vh 1.2vw;border-radius:.4em;color:var(--text)}
+.row i{font-style:normal;color:var(--soft);text-align:right;margin-left:1em}
+.row.at{background:var(--gold);color:#07070d}
+.row.at i{color:#07070d;font-weight:700}
+#menu p{margin-top:auto;font-size:1.75vw;color:var(--soft)}
+
+#toast{position:absolute;left:50%;bottom:7vh;transform:translate(-50%,2vh);font-size:2.1vw;background:#fff;color:#07070d;
+  font-weight:700;border-radius:.4em;padding:.5em 1.1em;opacity:0;transition:opacity .3s,transform .3s;z-index:6;
+  max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
