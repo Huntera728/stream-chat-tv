@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream Chat</title>
+<style>
+@font-face{font-family:'Russo One';font-display:block;src:url(data:font/woff2;base64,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) format('woff2')}
+/* Stream Chat for TV. Colours and lettering follow the LynxsTv stream overlay.
+   Everything is sized in vw so it looks the same on a 1080p or 4K TV. */
+:root{
+  --ink:#07070d; --panel:#14101f; --line:#2b2440; --text:#f3f2f7; --soft:#b9b4c9; --gold:#ffb21e;
+  --twitch:#9146ff; --kick:#53fc18; --youtube:#ff0033; --tiktok:#25f4ee;
+  --fs:2.6vw;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text)}
+body{font:500 var(--fs)/1.32 Roboto,"Noto Sans",sans-serif}
+body[data-size="1"]{--fs:2.05vw}
+body[data-size="2"]{--fs:2.6vw}
+body[data-size="3"]{--fs:3.3vw}
+body[data-size="4"]{--fs:4.2vw}
+[hidden]{display:none!important}
+
+.twitch{--c:var(--twitch);--on:#fff}
+.kick{--c:var(--kick);--on:#07070d}
+.youtube{--c:var(--youtube);--on:#fff}
+.tiktok{--c:var(--tiktok);--on:#07070d}
+
+/* ---- the feed: newest at the bottom, inside the TV-safe area ---- */
+#feed{position:absolute;left:4vw;right:4vw;top:0;bottom:4.5vh;overflow:hidden;
+  display:flex;flex-direction:column}
+#feed::before{content:"";flex:1 0 5vh}
+.m{display:grid;grid-template-columns:4.7em 1fr;padding:.17em 0;flex:none;opacity:.74}
+.m:nth-last-child(-n+5){opacity:1}
+.tag{font:400 .62em/1.72 "Russo One",Roboto,sans-serif;width:6.2em;height:1.72em;margin-top:.2em;
+  text-align:center;border-radius:.28em;background:var(--c);color:var(--on)}
+.say{min-width:0;overflow-wrap:anywhere}
+.who{font-weight:800;color:#fff;margin-right:.2em}
+.role{font-weight:700;font-size:.62em;color:var(--gold);margin-right:.7em}
+.paid{font-weight:800;color:#07070d;background:var(--gold);border-radius:.25em;padding:0 .35em;margin-right:.45em}
+.e{height:1.45em;width:auto;vertical-align:-.36em;margin:0 .08em}
+.m.note .say{color:var(--soft)}
+.m.note .who{color:var(--gold)}
+
+/* ---- before the first message ---- */
+#empty{position:absolute;left:8vw;right:8vw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+#empty h1{font:400 5.4vw/1.1 "Russo One",Roboto,sans-serif;color:#fff;margin-bottom:.55em}
+.src{display:flex;align-items:center;font-size:2.6vw;padding:.42em 0;color:var(--soft)}
+.src b{font:400 .8em/1.8 "Russo One",Roboto,sans-serif;width:6.2em;text-align:center;border-radius:.28em;
+  background:var(--c);color:var(--on);margin-right:1em;flex:none}
+.src.ok span{color:#fff}
+#hint{margin-top:1.6em;font-size:2vw;color:var(--soft)}
+
+/* ---- small line that only shows while something isn't connected ---- */
+#status{position:absolute;right:4vw;top:4vh;display:flex;flex-direction:column;align-items:flex-end}
+#status div{font-size:1.75vw;line-height:1.3;color:var(--text);background:var(--panel);border-radius:.4em;
+  padding:.35em .8em .35em .6em;margin-bottom:.4em;display:flex;align-items:center}
+#status div::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:.6em}
+
+/* ---- follow: small and quiet, in the corner ---- */
+#follow{position:absolute;right:4vw;top:4vh;font-size:2vw;line-height:1.3;color:var(--text);background:var(--panel);
+  border:.12em solid var(--line);border-radius:2em;padding:.45em 1.1em .45em .8em;display:flex;align-items:center;
+  opacity:0;transform:translateY(-1vh);transition:opacity .35s,transform .35s;z-index:3}
+#follow::before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--c);margin-right:.65em}
+#follow.on{opacity:1;transform:none}
+
+/* ---- sub, gift, raid: a full-width band you can't miss ---- */
+#big{position:absolute;left:0;right:0;top:0;min-height:31vh;padding:5.5vh 5vw 4vh;background:var(--c);color:var(--on);
+  display:flex;flex-direction:column;justify-content:center;transform:translateY(-104%);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1);z-index:4;border-bottom:.9vh solid var(--ink)}
+#big.on{transform:none}
+#big .n{font:400 8vw/1.02 "Russo One",Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#big .d{font-size:3.7vw;line-height:1.2;font-weight:700;margin-top:.3em}
+
+/* ---- settings ---- */
+#menu{position:absolute;left:0;top:0;bottom:0;width:58vw;background:var(--panel);padding:6vh 3vw 5vh 4vw;z-index:5;
+  display:flex;flex-direction:column}
+#menu h2{font:400 3.4vw/1.1 "Russo One",Roboto,sans-serif;margin-bottom:3vh}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:2.15vw;line-height:1.2;
+  padding:1.45vh 1.2vw;border-radius:.4em;color:var(--text)}
+.row i{font-style:normal;color:var(--soft);text-align:right;margin-left:1em}
+.row.at{background:var(--gold);color:#07070d}
+.row.at i{color:#07070d;font-weight:700}
+#menu p{margin-top:auto;font-size:1.75vw;color:var(--soft)}
+
+#toast{position:absolute;left:50%;bottom:7vh;transform:translate(-50%,2vh);font-size:2.1vw;background:#fff;color:#07070d;
+  font-weight:700;border-radius:.4em;padding:.5em 1.1em;opacity:0;transition:opacity .3s,transform .3s;z-index:6;
+  max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+</style>
+</head>
+<body data-size="2">
+<div id="feed"></div>
+<div id="empty">
+  <h1>Waiting for chat</h1>
+  <div id="sources"></div>
+  <div id="hint">Press OK on the remote for settings.</div>
+</div>
+<div id="status"></div>
+<div id="follow"></div>
+<div id="big"></div>
+<div id="menu" hidden>
+  <h2>Settings</h2>
+  <div id="rows"></div>
+  <p>Left and right to change. Back to close.</p>
+</div>
+<div id="toast"></div>
+<script type="text/plain" id="side-kick">/* Runs inside a small hidden kick.com page. Connects the way Kick's own site does since October 2026:
+   ask web.kick.com where the chat server is, get a guest pass, then listen. No sign-in. */
+(function () {
+  var C = window.__scCfg;
+  if (!C || window.__scRun === C.run) return;
+  function post(o) { o.run = C.run; try { StreamChatSide.post(JSON.stringify(o)); } catch (e) {} }
+
+  var first = null;
+  try { first = JSON.parse((document.body.innerText || document.body.textContent || '').trim()); } catch (e) {}
+  if (!first && location.pathname.indexOf('/api/') === 0) { post({ t: 'state', s: 'wait', note: 'checking the connection' }); return; }
+  window.__scRun = C.run;
+
+  var room = C.room, chan = C.chan, ws = null, n = 0, fails = 0, quiet = null, renew = null, dead = false;
+  var id = 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
+
+  function info(j) {
+    if (!j || !j.chatroom) return;
+    room = j.chatroom.id; chan = j.id;
+    post({ t: 'info', room: room, chan: chan, count: j.followers_count, live: !!j.livestream });
+  }
+  info(first);
+
+  function api(path, body) {
+    return fetch('https://web.kick.com/api/v1/realtime/' + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function pass() { return api('auth/connection', { client_id: id }).then(function (j) { return j.data.token; }); }
+  function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+
+  function connect() {
+    if (dead) return;
+    if (!room) { again('no chat room'); return; }
+    var url;
+    api('connection', { client: { id: id, type: 'web' }, capabilities: { accepted_providers: [{ provider: 'centrifugo' }] } })
+      .then(function (j) {
+        (j.data.connections || []).forEach(function (c) { if (c.provider === 'centrifugo' && !url) url = c.credentials.url; });
+        if (!/^wss:\/\//.test(url || '')) throw new Error('no chat server offered');
+        return pass();
+      }).then(function (token) {
+        var s = ws = new WebSocket(url), subs = {}, wait = 60000;
+        function alive() { clearTimeout(quiet); quiet = setTimeout(function () { s.close(); }, wait); }
+        s.onopen = function () { n = 1; send({ id: 1, connect: { token: token, name: 'js' } }); alive(); };
+        s.onmessage = function (ev) {
+          alive();
+          String(ev.data).split('\n').forEach(function (line) {
+            if (!line.trim()) return;
+            var f; try { f = JSON.parse(line); } catch (e) { return; }
+            if (!Object.keys(f).length) { s.send('{}'); return; }          // a ping wants the same back
+            if (f.id === 1) {
+              if (f.error) { s.close(); return; }
+              wait = ((f.connect.ping || 25) + 20) * 1000;
+              ['chatrooms.' + room + '.v2', 'chatroom_' + room, 'chatrooms.' + room, 'channel_' + chan].forEach(function (ch) {
+                subs[++n] = ch; send({ id: n, subscribe: { channel: ch } });
+              });
+              keep(f.connect); return;
+            }
+            if (f.id && subs[f.id]) {
+              if (/\.v2$/.test(subs[f.id])) {
+                if (f.error) { post({ t: 'state', s: 'wait', note: 'chat refused (' + f.error.code + ')' }); s.close(); }
+                else { fails = 0; post({ t: 'state', s: 'on' }); }
+              }
+              return;
+            }
+            if (f.id && f.refresh) { keep(f.refresh); return; }
+            var pub = f.push && f.push.pub, env = pub && pub.data;
+            if (typeof env === 'string') { try { env = JSON.parse(env); } catch (e) { return; } }
+            if (!env || !env.event) return;
+            var d = env.data;
+            if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+            post({ t: 'ev', e: env.event, d: d });
+          });
+        };
+        s.onclose = function (ev) { if (ws === s) { ws = null; again('closed ' + ev.code); } };
+      }).catch(function (e) { again(String(e && e.message || e)); });
+  }
+  // The guest pass runs out after about 45 minutes, so swap it before then.
+  function keep(c) {
+    clearTimeout(renew);
+    if (!c || !c.expires || !(c.ttl > 0)) return;
+    renew = setTimeout(function () {
+      pass().then(function (t) { send({ id: ++n, refresh: { token: t } }); }).catch(function () { if (ws) ws.close(); });
+    }, c.ttl * 800);
+  }
+  function again(why) {
+    clearTimeout(quiet); clearTimeout(renew);
+    fails++;
+    post({ t: 'state', s: 'wait', note: 'reconnecting', why: why, fails: fails });
+    setTimeout(connect, Math.min(30000, 1000 * Math.pow(2, Math.min(fails, 5))));
+  }
+  function count() {
+    fetch('/api/v2/channels/' + encodeURIComponent(C.slug), { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(info).catch(function () {});
+  }
+  setInterval(count, 45000);
+  setInterval(function () { post({ t: 'hb' }); }, 20000);
+  if (!room) fetch('/api/v2/channels/' + encodeURIComponent(C.slug)).then(function (r) { return r.json(); }).then(info).then(connect, connect);
+  else connect();
+})();
+</script>
+<script type="text/plain" id="side-youtube">/* Runs inside a small hidden youtube.com page. Finds your live video, then reads its public
+   chat the way YouTube's own chat window does. No sign-in. */
+(function () {
+  var C = window.__scCfg;
+  if (!C || window.__scRun === C.run) return;
+  window.__scRun = C.run;
+  function post(o) { o.run = C.run; try { StreamChatSide.post(JSON.stringify(o)); } catch (e) {} }
+  function get(u) {
+    return fetch(u, { credentials: 'include', cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { var e = new Error('HTTP ' + r.status); e.code = r.status; throw e; }
+      return r.text();
+    });
+  }
+  // Pulls the {...} that follows a marker out of a page, minding braces inside quotes.
+  function grab(h, marker) {
+    var i = h.indexOf(marker); if (i < 0) return null;
+    i = h.indexOf('{', i); if (i < 0) return null;
+    for (var j = i, deep = 0, q = false; j < h.length; j++) {
+      var c = h[j];
+      if (q) { if (c === '\\') j++; else if (c === '"') q = false; }
+      else if (c === '"') q = true;
+      else if (c === '{') deep++;
+      else if (c === '}' && --deep === 0) { try { return JSON.parse(h.slice(i, j + 1)); } catch (e) { return null; } }
+    }
+    return null;
+  }
+  var at = '/@' + encodeURIComponent(C.name.replace(/^@/, '')), seen = {}, order = [], fails = 0;
+
+  function look() {
+    get(at + '/live').then(function (h) {
+      var v = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(h);
+      var live = /"isLive(?:Now)?"\s*:\s*true/.test(h), soon = /"isUpcoming"\s*:\s*true/.test(h);
+      if (!v || !(live || soon)) { fails = 0; post({ t: 'state', s: 'off' }); setTimeout(look, 40000); return; }
+      return open(v[1]);
+    }).catch(function (e) {
+      if (e.code === 404) { post({ t: 'state', s: 'bad', note: 'no channel with that name' }); setTimeout(look, 300000); return; }
+      again(e);
+    });
+  }
+  function again(e) {
+    fails++;
+    post({ t: 'state', s: 'wait', note: 'reconnecting', why: String(e && e.message || e), fails: fails });
+    setTimeout(look, Math.min(60000, 3000 * Math.pow(2, Math.min(fails, 5))));
+  }
+  function room(h) {
+    var d = grab(h, 'ytInitialData');
+    return d && d.contents && d.contents.liveChatRenderer || null;
+  }
+  function next(list) {
+    var c = (list || [])[0] || {}, k = c.invalidationContinuationData || c.timedContinuationData || c.reloadContinuationData;
+    return k ? { c: k.continuation, ms: k.timeoutMs } : null;
+  }
+  function open(id) {
+    return get('/live_chat?is_popout=1&v=' + id).then(function (h) {
+      var r = room(h);
+      if (!r) { post({ t: 'state', s: 'wait', note: 'chat is turned off on this stream' }); setTimeout(look, 60000); return; }
+      // The first view is "Top chat", which leaves messages out. The second one in the menu has them all.
+      var all; try { all = r.header.liveChatHeaderRenderer.viewSelector.sortFilterSubMenuRenderer.subMenuItems[1].continuation.reloadContinuationData.continuation; } catch (e) {}
+      if (!all) return begin(h, r);
+      return get('/live_chat?continuation=' + encodeURIComponent(all)).then(function (h2) {
+        var r2 = room(h2); return begin(r2 ? h2 : h, r2 || r);
+      }, function () { return begin(h, r); });
+    });
+  }
+  function begin(h, r) {
+    var ctx = grab(h, '"INNERTUBE_CONTEXT"'), key = (/"INNERTUBE_API_KEY"\s*:\s*"([^"]+)"/.exec(h) || [])[1], c = next(r.continuations);
+    if (!ctx || !c) throw new Error('chat page changed');
+    act((r.actions || []).slice(-15), true);
+    fails = 0; post({ t: 'state', s: 'on' });
+    poll(ctx, key, c);
+  }
+  function poll(ctx, key, c) {
+    var bad = 0;
+    (function step() {
+      fetch('/youtubei/v1/live_chat/get_live_chat?prettyPrint=false' + (key ? '&key=' + encodeURIComponent(key) : ''), {
+        method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ context: ctx, continuation: c.c })
+      }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+        bad = 0;
+        var l = j.continuationContents && j.continuationContents.liveChatContinuation, nx = l && next(l.continuations);
+        if (l) act(l.actions || [], false);
+        if (!nx) { post({ t: 'state', s: 'off' }); setTimeout(look, 5000); return; }        // the stream ended
+        c = nx; setTimeout(step, Math.min(10000, Math.max(1000, c.ms || 3000)));
+      }).catch(function (e) {
+        if (++bad > 4) return again(e);
+        setTimeout(step, 2000 * bad);
+      });
+    })();
+  }
+
+  function runs(o) { return o ? (o.runs || (o.simpleText ? [{ text: o.simpleText }] : [])) : []; }
+  function words(o) { return runs(o).map(function (r) { return r.text || (r.emoji && (r.emoji.isCustomEmoji ? '' : r.emoji.emojiId)) || ''; }).join(''); }
+  function parts(o) {
+    return runs(o).map(function (r) {
+      if (!r.emoji) return r.text || '';
+      var e = r.emoji, img = ((e.image || {}).thumbnails || []).slice(-1)[0];
+      if (!e.isCustomEmoji) return e.emojiId;
+      return img ? { u: img.url, a: (e.shortcuts || [''])[0] } : (e.shortcuts || [''])[0];
+    });
+  }
+  function role(r) {
+    var out = '';
+    (r.authorBadges || []).forEach(function (b) {
+      var i = ((b.liveChatAuthorBadgeRenderer || {}).icon || {}).iconType;
+      if (i === 'OWNER') out = 'host'; else if (i === 'MODERATOR' && !out) out = 'mod';
+    });
+    return out;
+  }
+  function act(list, old) {
+    list.forEach(function (a) {
+      try { one(a, old); } catch (e) {}
+    });
+  }
+  function one(a, old) {
+    if (a.replayChatItemAction) { (a.replayChatItemAction.actions || []).forEach(function (x) { one(x, true); }); return; }
+    var gone = a.markChatItemAsDeletedAction || a.removeChatItemAction;
+    if (gone) return post({ t: 'del', id: gone.targetItemId });
+    var out = a.markChatItemsByAuthorAsDeletedAction || a.removeChatItemByAuthorAction;
+    if (out) return post({ t: 'delUser', uid: out.externalChannelId });
+    if (a.addBannerToLiveChatCommand && !old) {
+      var ban = a.addBannerToLiveChatCommand.bannerRenderer.liveChatBannerRenderer.contents.liveChatBannerRedirectRenderer;
+      // Your own "go watch this next" banner has a button too, so go by the wording for an incoming raid.
+      if (ban && /just joined/i.test(words(ban.bannerMessage))) post({ t: 'alert', kind: 'raid', name: (runs(ban.bannerMessage).filter(function (r) { return r.bold; })[0] || runs(ban.bannerMessage)[0]).text.replace(/^@/, '').trim(), viewers: 0 });
+      return;
+    }
+    var item = a.addChatItemAction && a.addChatItemAction.item; if (!item) return;
+    var kind = Object.keys(item)[0], r = item[kind];
+    if (!r || !r.id || seen[r.id]) return;
+    seen[r.id] = 1; order.push(r.id); if (order.length > 600) delete seen[order.shift()];
+    var name = words(r.authorName).replace(/^@/, '');
+    if (kind === 'liveChatSponsorshipsGiftPurchaseAnnouncementRenderer') {
+      var hd = (r.header || {}).liveChatSponsorshipsHeaderRenderer || {}, num = /(\d+)/.exec(words(hd.primaryText));
+      if (!old) post({ t: 'alert', kind: 'gift', name: words(hd.authorName).replace(/^@/, ''), count: num ? +num[1] : 1 });
+      return;
+    }
+    if (kind === 'liveChatMembershipItemRenderer') {
+      var mo = /(\d+)/.exec(words(r.headerPrimaryText));
+      if (!old) post({ t: 'alert', kind: 'sub', name: name, months: mo ? +mo[1] : 0 });
+      if (!r.message) return;
+    } else if (!/^liveChat(TextMessage|PaidMessage|PaidSticker)Renderer$/.test(kind)) return;
+    post({ t: 'msg', old: !!old, id: r.id, uid: r.authorExternalChannelId, name: name, text: words(r.message), parts: parts(r.message),
+      paid: r.purchaseAmountText ? words(r.purchaseAmountText) : '', role: role(r) });
+  }
+
+  // Free subscribers aren't in the chat, only a number on the channel page (exact while it's under 1,000).
+  function count() {
+    get(at).then(function (h) {
+      var m = /"(?:content|simpleText)"\s*:\s*"([\d,]+) subscribers?"/.exec(h);
+      if (m) post({ t: 'info', count: +m[1].replace(/,/g, '') });
+    }).catch(function () {});
+  }
+  count(); setInterval(count, 120000);
+  setInterval(function () { post({ t: 'hb' }); }, 20000);
+  look();
+})();
+</script>
+<script type="text/plain" id="side-tiktok">/* Runs inside your own TikTok LIVE page, hidden, with the video stopped. TikTok has no open chat
+   connection, so this reads the messages the page shows to anyone watching. No sign-in. */
+(function () {
+  var C = window.__scCfg;
+  if (!C || window.__scRun === C.run) return;
+  window.__scRun = C.run;
+  function post(o) { o.run = C.run; try { StreamChatSide.post(JSON.stringify(o)); } catch (e) {} }
+
+  // Only the words are needed, so keep the video from playing.
+  try { HTMLMediaElement.prototype.play = function () { return Promise.reject(new DOMException('off', 'NotAllowedError')); }; } catch (e) {}
+  setInterval(function () { document.querySelectorAll('video').forEach(function (v) { try { v.muted = true; v.pause(); } catch (e) {} }); }, 1500);
+
+  var ROW = '[data-e2e="chat-message"]', SOCIAL = '[data-e2e="social-message"]';
+  var began = Date.now(), seen = [], last = '', got = false;
+  function mine() { return location.pathname.toLowerCase().indexOf('/@' + C.name) === 0; }
+  function state(s, note) { var k = s + (note || ''); if (k !== last) { last = k; post({ t: 'state', s: s, note: note }); } }
+  function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+
+  function pieces(root) {
+    var out = [];
+    (function walk(n) {
+      if (n.nodeType === 3) { if (n.nodeValue) out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      if (n.tagName === 'IMG') { if (!/badge/i.test(n.className + n.src) && /^https:/.test(n.src)) out.push({ u: n.src, a: n.alt || '' }); return; }
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+    })(root);
+    return out;
+  }
+  function body(row, who) {
+    var c = row.querySelector('[class*="-DivComment"], .live-shared-ui-chat-list-chat-message-comment, .break-words.align-middle');
+    if (c) return c;
+    // Otherwise take what comes after the block that holds the name and its badges.
+    var info = who.closest('[class*="-DivUserInfo"]') || who.parentNode;
+    return info.nextElementSibling || null;
+  }
+  function take(row, old) {
+    var who = row.querySelector('[data-e2e="message-owner-name"]'); if (!who) return;
+    var c = body(row, who); if (!c) return;
+    var name = clean(who.textContent), parts = pieces(c), text = clean(parts.map(function (p) { return typeof p === 'string' ? p : p.a; }).join(''));
+    if (!name || !parts.length || !(text || parts.some(function (p) { return p.u; }))) return;
+    var at = row.closest('[data-index]'), key = (at ? at.getAttribute('data-index') : '') + '|' + name + '|' + text;
+    if (seen.indexOf(key) >= 0) return;
+    seen.push(key); if (seen.length > 80) seen.shift();
+    got = true;
+    post({ t: 'msg', old: !!old, id: '', uid: name, name: name, text: text, parts: parts, paid: '', role: '' });
+  }
+  function social(n) {
+    var t = clean(n.textContent), who = n.querySelector('[data-e2e="message-owner-name"]');
+    var hit = /^(.*?)\s+(followed|subscribed)\b/i.exec(t); if (!hit) return;
+    var name = who ? clean(who.textContent) : clean(hit[1]), key = 's|' + name + '|' + hit[2].toLowerCase();
+    if (!name || seen.indexOf(key) >= 0) return;
+    seen.push(key); if (seen.length > 80) seen.shift();
+    post(/^f/i.test(hit[2]) ? { t: 'follow', name: name } : { t: 'alert', kind: 'sub', name: name, months: 0 });
+  }
+  function each(n, sel, fn) { if (n.nodeType !== 1) return; if (n.matches(sel)) fn(n); n.querySelectorAll(sel).forEach(function (x) { fn(x); }); }
+
+  Array.from(document.querySelectorAll(ROW)).slice(-15).forEach(function (r) { take(r, true); });
+  new MutationObserver(function (list) {
+    if (!mine()) return;
+    list.forEach(function (m) {
+      m.addedNodes.forEach(function (n) {
+        setTimeout(function () { if (n.isConnected) { each(n, ROW, function (r) { take(r); }); each(n, SOCIAL, social); } }, 40);
+      });
+      // Rows get reused, so a change inside one can be a new message.
+      var t = m.target.nodeType === 1 ? m.target : m.target.parentElement, r = t && t.closest(ROW);
+      if (r) setTimeout(function () { if (r.isConnected) take(r); }, 40);
+      var s = t && t.closest(SOCIAL);
+      if (s) setTimeout(function () { if (s.isConnected) social(s); }, 40);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+
+  function shown(e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }
+  function status() {
+    var ld; try { ld = (window.SIGI_STATE || JSON.parse(document.getElementById('SIGI_STATE').textContent)).LiveRoom.liveRoomUserInfo.liveRoom.status; } catch (e) {}
+    return ld;
+  }
+  var waited = 0;
+  setInterval(function () {
+    post({ t: 'hb' });
+    if (!mine()) { state('off'); return later(); }
+    if (got || document.querySelector(ROW)) { state('on'); }
+    var words = (document.body.innerText || '').slice(0, 20000), age = Date.now() - began;
+    if (status() === 4 || /LIVE has ended/i.test(words)) { state('off'); return later(); }
+    if (got) return;
+    if (Array.from(document.querySelectorAll('[id*="captcha"],[class*="captcha"]')).some(shown)) return state('wait', 'TikTok is asking for a check, so its chat is off for now');
+    if (document.querySelector('[data-e2e="chat-room"],[data-e2e="live-chat-container"],[class*="DivChatRoomContent"],.live-shared-ui-chat-list-scrolling-list')) return state('on');
+    if (age < 20000) return;
+    if (/\blog in\b/i.test(words)) { state('wait', 'TikTok wants a sign-in to show chat'); later(); }
+    else { state('off'); later(); }
+  }, 5000);
+  function later() { if (++waited > 12) location.reload(); }       // look again about once a minute
+})();
+</script>
+<script>
+var VERSION = 1;
+/* Plain functions with no page or network in them, so they can be tested on their own. */
+
+/* ---------- spam filter: links and repeated messages ---------- */
+// Endings that are nearly always a website, and endings that are also everyday words or
+// chat slang ("wp.gg", "died.to a bot"), which only count when something follows a slash.
+var LINK_SURE = 'com|net|org|tv|io|xyz|ru|cc|biz|info|casino|online|website';
+var LINK_WITH_PATH = 'gg|ly|to|me|be|co|us|uk|live|link|app|shop|store|site|top|fun|win|bet|pro|club|gift|gifts|click|vip|dev';
+var LINK = new RegExp(
+  '(?:https?:\\/\\/|www\\.)\\S+' +
+  '|(?:^|[^a-z0-9@.])(?:[a-z0-9-]+\\.)+(?:' + LINK_SURE + ')(?![a-z0-9-])' +
+  '|(?:^|[^a-z0-9@.])(?:[a-z0-9-]+\\.)+(?:' + LINK_WITH_PATH + ')\\/\\S' +
+  '|(?:^|[^a-z0-9])[a-z0-9-]{3,}\\s*[([]?\\s*dot\\s*[)\\]]?\\s*(?:com|net|gg|xyz|ru)(?![a-z0-9])', 'i');
+
+function hasLink(text) { return LINK.test(text); }
+
+function plain(text) {
+  var t = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').replace(/(.)\1{2,}/gu, '$1$1');
+  return t || text.replace(/\s+/g, '');
+}
+
+/** Says why a message should be hidden ('link', 'repeat' or 'copy'), or '' to show it. */
+function SpamFilter() {
+  var WINDOW = 120000;            // a repeat counts within two minutes
+  var byUser = new Map(), byText = new Map();
+  this.check = function (m, now) {
+    if (m.role || m.paid) return '';          // you, your mods and paid messages always show
+    if (hasLink(m.text)) return 'link';
+    var key = plain(m.text), user = m.p + ':' + (m.uid || m.name);
+    if (!key) return '';
+    if (byText.size > 600 || byUser.size > 600) prune(now);
+    var mine = byUser.get(user + '|' + key), any = byText.get(key);
+    byUser.set(user + '|' + key, now);
+    if (mine !== undefined && now - mine < WINDOW) return 'repeat';
+    if (any && any.user !== user && now - any.at < WINDOW && key.length >= 20) { any.at = now; return 'copy'; }
+    byText.set(key, { at: now, user: user });
+    return '';
+  };
+  function prune(now) {
+    byUser.forEach(function (at, k) { if (now - at > WINDOW) byUser.delete(k); });
+    byText.forEach(function (v, k) { if (now - v.at > WINDOW) byText.delete(k); });
+  }
+}
+
+/* ---------- Twitch ---------- */
+function parseIrc(line) {
+  var tags = {}, i = 0, prefix = '';
+  if (line[0] === '@') {
+    i = line.indexOf(' ');
+    line.slice(1, i).split(';').forEach(function (kv) {
+      var q = kv.indexOf('=');
+      tags[q < 0 ? kv : kv.slice(0, q)] = q < 0 ? '' : kv.slice(q + 1).replace(/\\(.)/g, function (_, c) {
+        return c === 's' ? ' ' : c === ':' ? ';' : c === 'n' || c === 'r' ? ' ' : c;
+      });
+    });
+    i++;
+  }
+  if (line[i] === ':') { var e = line.indexOf(' ', i); prefix = line.slice(i + 1, e); i = e + 1; }
+  var rest = line.slice(i), t = rest.indexOf(' :'), text = null;
+  if (t >= 0) { text = rest.slice(t + 2); rest = rest.slice(0, t); }
+  var parts = rest.split(' ');
+  return { tags: tags, nick: prefix.split('!')[0], cmd: parts[0], args: parts.slice(1), text: text };
+}
+
+function twitchParts(text, emotes) {
+  if (!emotes) return [text];
+  var chars = Array.from(text), cuts = [];
+  emotes.split('/').forEach(function (e) {
+    var c = e.indexOf(':');
+    e.slice(c + 1).split(',').forEach(function (r) {
+      var ab = r.split('-');
+      cuts.push({ a: +ab[0], b: +ab[1], id: e.slice(0, c) });
+    });
+  });
+  cuts.sort(function (x, y) { return x.a - y.a; });
+  var out = [], at = 0;
+  cuts.forEach(function (c) {
+    if (!(c.a >= at) || !(c.b >= c.a)) return;
+    if (c.a > at) out.push(chars.slice(at, c.a).join(''));
+    out.push({ u: 'https://static-cdn.jtvnw.net/emoticons/v2/' + encodeURIComponent(c.id) + '/default/dark/2.0', a: chars.slice(c.a, c.b + 1).join('') });
+    at = c.b + 1;
+  });
+  if (at < chars.length) out.push(chars.slice(at).join(''));
+  return out;
+}
+
+/** Turns one line from Twitch into things to do: msg, alert, del, delUser, clear, pong, joined, reconnect. */
+function fromTwitch(line) {
+  var l = parseIrc(line), g = l.tags;
+  if (l.cmd === 'PING') return [{ t: 'pong', v: l.text || 'tmi.twitch.tv' }];
+  if (l.cmd === 'ROOMSTATE' || l.cmd === '366') return [{ t: 'joined' }];
+  if (l.cmd === 'RECONNECT') return [{ t: 'reconnect' }];
+  if (l.cmd === 'CLEARMSG') return [{ t: 'del', id: g['target-msg-id'] }];
+  if (l.cmd === 'CLEARCHAT') return [l.text ? { t: 'delUser', uid: g['target-user-id'], name: l.text } : { t: 'clear' }];
+  if (l.cmd === 'NOTICE' && /suspended|banned/.test(g['msg-id'] || '')) return [{ t: 'bad', note: l.text }];
+  var name = g['display-name'] || l.nick;
+  function msg(text) {
+    var action = /^\u0001ACTION ([\s\S]*?)\u0001?$/.exec(text);
+    if (action) text = action[1];
+    var badges = ',' + (g.badges || '');
+    return { t: 'msg', p: 'twitch', id: g.id, uid: g['user-id'], name: name, text: text,
+      parts: twitchParts(text, g.emotes), paid: +g.bits > 0 ? g.bits + ' bits' : '',
+      role: badges.indexOf(',broadcaster/') >= 0 ? 'host' : badges.indexOf(',moderator/') >= 0 || g.mod === '1' ? 'mod' : '' };
+  }
+  if (l.cmd === 'PRIVMSG') return [msg(l.text || '')];
+  if (l.cmd !== 'USERNOTICE') return [];
+  var out = [], months = +g['msg-param-cumulative-months'] || 0, who = name || g.login;
+  switch (g['msg-id']) {
+    case 'sub': case 'resub':
+      out.push({ t: 'alert', kind: 'sub', p: 'twitch', name: who, months: months }); break;
+    case 'giftpaidupgrade': case 'primepaidupgrade': case 'anongiftpaidupgrade':
+      out.push({ t: 'alert', kind: 'sub', p: 'twitch', name: who, months: 0 }); break;
+    case 'submysterygift':
+      out.push({ t: 'alert', kind: 'gift', p: 'twitch', name: who, count: +g['msg-param-mass-gift-count'] || 1, group: g['msg-param-community-gift-id'] || g['msg-param-origin-id'] }); break;
+    case 'subgift':
+      out.push({ t: 'alert', kind: 'gift', p: 'twitch', name: who, count: 1, to: g['msg-param-recipient-display-name'], partOf: g['msg-param-community-gift-id'] || g['msg-param-origin-id'] }); break;
+    case 'raid':
+      out.push({ t: 'alert', kind: 'raid', p: 'twitch', name: g['msg-param-displayName'] || who, viewers: +g['msg-param-viewerCount'] || 0 }); break;
+  }
+  if (l.text) out.push(msg(l.text));          // the words someone sent along with their sub
+  return out;
+}
+
+/* ---------- Kick ---------- */
+function kickParts(text) {
+  var out = [], at = 0, re = /\[emote:(\d+):([^\]]*)\]/g, x;
+  while ((x = re.exec(text))) {
+    if (x.index > at) out.push(text.slice(at, x.index));
+    out.push({ u: 'https://files.kick.com/emotes/' + x[1] + '/fullsize', a: x[2] || 'emote' });
+    at = re.lastIndex;
+  }
+  if (at < text.length) out.push(text.slice(at));
+  return out;
+}
+
+function fromKick(event, d) {
+  var e = String(event).split('\\').pop();
+  d = d || {};
+  if (e === 'ChatMessageEvent' && d.sender) {
+    var raw = String(d.content || ''), badges = ((d.sender.identity || {}).badges || []).map(function (b) { return b.type; });
+    var parts = kickParts(raw), to = d.type === 'reply' && d.metadata && d.metadata.original_sender;
+    if (to && to.username) parts.unshift('@' + to.username + ' ');
+    return [{ t: 'msg', p: 'kick', id: d.id, uid: String(d.sender.id), name: d.sender.username, text: raw.replace(/\[emote:\d+:([^\]]*)\]/g, '$1'), parts: parts, paid: '',
+      role: badges.indexOf('broadcaster') >= 0 ? 'host' : badges.indexOf('moderator') >= 0 ? 'mod' : '' }];
+  }
+  if (e === 'MessageDeletedEvent') return [{ t: 'del', id: (d.message || {}).id }];
+  if (e === 'UserBannedEvent') return [{ t: 'delUser', uid: String((d.user || {}).id), name: (d.user || {}).username }];
+  if (e === 'ChatroomClearEvent') return [{ t: 'clear' }];
+  if (e === 'SubscriptionEvent') return [{ t: 'alert', kind: 'sub', p: 'kick', name: d.username, months: +d.months || 0 }];
+  if (e === 'GiftedSubscriptionsEvent') return [{ t: 'alert', kind: 'gift', p: 'kick', name: d.gifter_username || 'Someone', count: (d.gifted_usernames || []).length || 1, to: (d.gifted_usernames || [])[0] }];
+  if (e === 'StreamHostEvent') return [{ t: 'alert', kind: 'raid', p: 'kick', name: d.host_username, viewers: +d.number_viewers || 0 }];
+  if (e === 'StreamHostedEvent') return [{ t: 'alert', kind: 'raid', p: 'kick', name: (d.user || {}).username, viewers: +((d.message || {}).numberOfViewers) || 0 }];
+  if (e === 'KicksGifted') {
+    var gift = d.gift || {}, from = d.sender || d.gifter || {};
+    if (!from.username) return [];
+    return [{ t: 'msg', p: 'kick', id: d.gift_transaction_id || d.id || '', uid: String(from.id || ''), name: from.username, text: String(d.message || gift.name || 'sent a gift'),
+      parts: [String(d.message || gift.name || 'sent a gift')], paid: (gift.amount || '') + ' Kicks', role: '' }];
+  }
+  return [];
+}
+
+/* ---------- pop-ups ---------- */
+var PLATFORM = { twitch: 'Twitch', kick: 'Kick', youtube: 'YouTube', tiktok: 'TikTok' };
+
+function alertWords(a) {
+  var on = ' on ' + PLATFORM[a.p], member = a.p === 'youtube';
+  if (a.kind === 'raid') return 'is raiding you' + (a.viewers ? ' with ' + a.viewers + (a.viewers === 1 ? ' viewer' : ' viewers') : '') + on;
+  if (a.kind === 'gift') {
+    var what = member ? 'membership' : 'sub';
+    if (a.count === 1) return 'gifted a ' + what + (a.to ? ' to ' + a.to : '') + on;
+    return 'gifted ' + a.count + ' ' + what + 's' + on;
+  }
+  if (member) return a.months > 1 ? 'has been a YouTube member for ' + a.months + ' months' : 'just became a YouTube member';
+  return a.months > 1 ? 'subbed for ' + a.months + ' months' + on : 'just subbed' + on;
+}
+
+function followWords(p, n) {
+  var word = p === 'youtube' ? 'subscriber' : 'follower';
+  return (n > 1 ? n + ' new ' + word + 's' : 'New ' + word) + ' on ' + PLATFORM[p];
+}
+
+/** Drops the pop-ups that are the same news twice: single gifts from one big gift, and Kick's doubled raids. */
+function AlertGate() {
+  var groups = {}, raids = {};
+  this.allow = function (a, now) {
+    if (!a.name) return false;
+    if (a.kind === 'gift' && a.group) { groups[a.group] = now; return true; }
+    if (a.kind === 'gift' && a.partOf && groups[a.partOf] !== undefined) return false;
+    if (a.kind === 'raid') {
+      var k = a.p + ':' + a.name.toLowerCase();
+      if (raids[k] !== undefined && now - raids[k] < 60000) return false;
+      raids[k] = now;
+    }
+    return true;
+  };
+}
+
+/** Watches a follower number and says how many are new. One stale lower reading is ignored. */
+function FollowCounter() {
+  var last = null, drops = 0;
+  this.see = function (n) {
+    if (!(n >= 0)) return 0;
+    if (last === null) { last = n; return 0; }
+    if (n > last) { var up = n - last; last = n; drops = 0; return up; }
+    if (n < last) { if (++drops >= 2) { last = n; drops = 0; } } else drops = 0;
+    return 0;
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { hasLink: hasLink, plain: plain, SpamFilter: SpamFilter, parseIrc: parseIrc, twitchParts: twitchParts, fromTwitch: fromTwitch, kickParts: kickParts, fromKick: fromKick, alertWords: alertWords, followWords: followWords, AlertGate: AlertGate, FollowCounter: FollowCounter };
+
+/* The app itself: the feed, the pop-ups, the settings and the connections.
+   Native (the small Android part) gives it hidden pages, a keyboard, saved settings and updates. */
+var N = window.Native || null;
+var $ = function (id) { return document.getElementById(id); };
+var ORDER = ['twitch', 'kick', 'youtube', 'tiktok'];
+var DEFAULTS = { twitch: 'LynxsTv_', kick: 'LynxsTv', youtube: 'LynxsTv', tiktok: 'LynxsTv', size: 2, filter: true, pops: 2 };
+// Kick's room numbers never change, so yours are kept here to connect faster.
+var KICK_ROOMS = { lynxstv: { room: 1765757, chan: 1773157 } };
+
+var cfg = Object.assign({}, DEFAULTS);
+try { Object.assign(cfg, JSON.parse((N ? N.load('cfg') : localStorage.getItem('cfg')) || '{}')); } catch (e) {}
+function saveCfg() { var s = JSON.stringify(cfg); try { N ? N.save('cfg', s) : localStorage.setItem('cfg', s); } catch (e) {} }
+
+/* ---------- feed ---------- */
+var feed = $('feed'), MAX = 90, rows = new Map(), filter = new SpamFilter();
+var IMG = /^https:\/\/(static-cdn\.jtvnw\.net|files\.kick\.com|[a-z0-9-]+\.ggpht\.com|[a-z0-9-]+\.googleusercontent\.com|www\.youtube\.com|www\.gstatic\.com|[a-z0-9.-]+\.tiktokcdn(?:-[a-z]+)?\.com)\//;
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+function row(p, who, fill, extra) {
+  var r = el('div', 'm ' + p + (extra ? ' ' + extra : ''));
+  r.appendChild(el('b', 'tag', PLATFORM[p]));
+  var s = el('div', 'say'); s.appendChild(el('span', 'who', who)); s.appendChild(document.createTextNode(' ')); fill(s); r.appendChild(s);
+  var stuck = atEnd();
+  feed.appendChild(r);
+  while (feed.children.length > MAX) { var o = feed.firstElementChild; if (o.dataset.id) rows.delete(o.dataset.id); o.remove(); }
+  if (stuck) feed.scrollTop = feed.scrollHeight;
+  $('empty').hidden = true; drawStatus();
+  return r;
+}
+function atEnd() { return feed.scrollHeight - feed.scrollTop - feed.clientHeight < 8; }
+
+function showMsg(m) {
+  if (m.id && rows.has(m.p + m.id)) return;
+  if (cfg.filter && filter.check(m, Date.now())) return;
+  if (!(m.parts || []).length && !m.paid) return;
+  var r = row(m.p, m.name, function (s) {
+    if (m.role) s.appendChild(el('span', 'role', m.role === 'host' ? 'you' : 'mod'));
+    if (m.paid) s.appendChild(el('span', 'paid', m.paid));
+    m.parts.forEach(function (x) {
+      if (typeof x === 'string') { s.appendChild(document.createTextNode(x)); return; }
+      if (!IMG.test(x.u)) { s.appendChild(document.createTextNode(x.a)); return; }
+      var i = el('img', 'e'); i.alt = x.a; i.src = x.u;
+      i.onload = function () { if (feed.lastElementChild && !scrolled) feed.scrollTop = feed.scrollHeight; };
+      i.onerror = function () { i.replaceWith(document.createTextNode(x.a)); };
+      s.appendChild(i);
+    });
+  });
+  r.dataset.uid = m.p + ':' + (m.uid || ''); r.dataset.name = m.p + ':' + String(m.name).toLowerCase();
+  if (m.id) { r.dataset.id = m.p + m.id; rows.set(m.p + m.id, r); }
+}
+function drop(test) { Array.from(feed.children).forEach(function (r) { if (test(r)) { if (r.dataset.id) rows.delete(r.dataset.id); r.remove(); } }); }
+
+/** Every source ends up here, already in one shape. */
+function take(p, o) {
+  if (o.t === 'msg') { o.p = p; showMsg(o); }
+  else if (o.t === 'alert') { o.p = p; popBig(o); }
+  else if (o.t === 'follow') popFollow(p, 1, o.name);
+  else if (o.t === 'del') { var r = rows.get(p + o.id); if (r) { rows.delete(p + o.id); r.remove(); } }
+  else if (o.t === 'delUser') drop(function (r) { return (o.uid && r.dataset.uid === p + ':' + o.uid) || (o.name && r.dataset.name === p + ':' + String(o.name).toLowerCase()); });
+  else if (o.t === 'clear') drop(function (r) { return r.classList.contains(p); });
+}
+
+/* ---------- pop-ups: follows small, subs and raids big ---------- */
+var gate = new AlertGate(), bigQ = [], bigOn = false, folQ = [], folOn = false;
+
+function popBig(a) {
+  if (!gate.allow(a, Date.now())) return;
+  row(a.p, a.name, function (s) { s.appendChild(document.createTextNode(alertWords(a))); }, 'note');
+  if (cfg.pops < 1) return;
+  bigQ.push(a); nextBig();
+}
+function nextBig() {
+  if (bigOn || !bigQ.length) return;
+  bigOn = true;
+  var a = bigQ.shift(), b = $('big');
+  b.className = a.p; b.textContent = '';
+  var n = el('div', 'n', a.name), len = Array.from(a.name).length;
+  n.style.fontSize = Math.max(4.4, Math.min(8, 128 / Math.max(len, 1))) + 'vw';
+  b.appendChild(n); b.appendChild(el('div', 'd', alertWords(a)));
+  void b.offsetWidth; b.classList.add('on');
+  setTimeout(function () { b.classList.remove('on'); setTimeout(function () { bigOn = false; nextBig(); nextFollow(); }, 550); }, bigQ.length > 2 ? 4000 : 8000);
+}
+function popFollow(p, n, name) {
+  if (!(n > 0)) return;
+  if (name) row(p, name, function (s) { s.appendChild(document.createTextNode('followed on ' + PLATFORM[p])); }, 'note');
+  if (cfg.pops < 2) return;
+  var last = folQ[folQ.length - 1];
+  if (last && last.p === p) { last.n += n; last.name = ''; } else folQ.push({ p: p, n: n, name: name || '' });
+  nextFollow();
+}
+function nextFollow() {
+  if (folOn || bigOn || !folQ.length) return;
+  folOn = true; drawStatus();
+  var f = folQ.shift(), b = $('follow');
+  b.className = f.p; b.textContent = f.name ? f.name + ' followed on ' + PLATFORM[f.p] : followWords(f.p, f.n);
+  void b.offsetWidth; b.classList.add('on');
+  setTimeout(function () { b.classList.remove('on'); setTimeout(function () { folOn = false; drawStatus(); nextFollow(); }, 400); }, 4500);
+}
+
+/* ---------- connection status ---------- */
+var st = {}, started = Date.now();
+ORDER.forEach(function (p) { st[p] = { s: 'wait', note: 'connecting' }; });
+function setState(p, s, note) { st[p] = { s: s, note: note || '' }; drawStatus(); }
+function stateWords(p) {
+  var x = st[p], n = PLATFORM[p];
+  if (!cfg[p]) return 'no name set';
+  if (x.s === 'on') return 'connected';
+  if (x.s === 'off') return 'waiting for your stream to start';
+  if (x.s === 'bad') return x.note || 'no channel called ' + cfg[p];
+  return x.note || 'connecting';
+}
+function drawStatus() {
+  var box = $('sources'); box.textContent = '';
+  ORDER.forEach(function (p) {
+    var d = el('div', 'src ' + p + (st[p].s === 'on' ? ' ok' : '')); d.appendChild(el('b', '', PLATFORM[p])); d.appendChild(el('span', '', stateWords(p))); box.appendChild(d);
+  });
+  var small = $('status'); small.textContent = '';
+  if (!$('empty').hidden || folOn) return;
+  ORDER.forEach(function (p) {
+    if (!cfg[p] || st[p].s === 'on' || st[p].s === 'off') return;
+    small.appendChild(el('div', p, PLATFORM[p] + ': ' + stateWords(p)));
+  });
+}
+
+/* ---------- Twitch: a direct connection ---------- */
+var tw = { ws: null, run: 0, fails: 0, quiet: null };
+function startTwitch() {
+  var run = ++tw.run, name = cfg.twitch.toLowerCase().replace(/[^a-z0-9_]/g, '');
+  if (tw.ws) { tw.ws.onclose = null; tw.ws.close(); tw.ws = null; }
+  clearTimeout(tw.quiet);
+  if (!name || asleep) { setState('twitch', 'bad', 'no name set'); return; }
+  setState('twitch', 'wait', tw.fails ? 'reconnecting' : 'connecting');
+  var s, joined = false;
+  function again() {
+    if (run !== tw.run) return;
+    tw.fails++; setState('twitch', 'wait', 'reconnecting');
+    setTimeout(function () { if (run === tw.run) startTwitch(); }, Math.min(30000, 1000 * Math.pow(2, Math.min(tw.fails, 5))));
+  }
+  function alive() {
+    clearTimeout(tw.quiet);
+    tw.quiet = setTimeout(function () { try { s.send('PING :tv'); } catch (e) {} tw.quiet = setTimeout(function () { s.close(); }, 15000); }, 300000);
+  }
+  try { s = tw.ws = new WebSocket('wss://irc-ws.chat.twitch.tv:443'); } catch (e) { again(); return; }
+  s.onopen = function () {
+    s.send('CAP REQ :twitch.tv/tags twitch.tv/commands');
+    s.send('PASS SCHMOOPIIE'); s.send('NICK justinfan' + (10000 + Math.floor(Math.random() * 80000)));
+    s.send('JOIN #' + name); alive();
+    setTimeout(function () { if (run === tw.run && !joined) setState('twitch', 'bad', 'no channel called ' + cfg.twitch); }, 15000);
+  };
+  s.onmessage = function (ev) {
+    alive();
+    String(ev.data).split('\r\n').forEach(function (line) {
+      if (!line) return;
+      fromTwitch(line).forEach(function (o) {
+        if (o.t === 'pong') s.send('PONG :' + o.v);
+        else if (o.t === 'joined') { joined = true; tw.fails = 0; setState('twitch', 'on'); }
+        else if (o.t === 'reconnect') s.close();
+        else if (o.t === 'bad') setState('twitch', 'bad', o.note);
+        else take('twitch', o);
+      });
+    });
+  };
+  s.onclose = again;
+}
+
+/* ---------- Kick, YouTube, TikTok: each one runs in its own small hidden page ---------- */
+var counts = {}, side = {};
+// TikTok's page also wants to download the video. Chat doesn't need it, so those requests are skipped.
+var SKIP = { tiktok: '\\.(flv|m3u8|mp4|ts)(\\?|$)|/stage/stream-|//pull-' };
+function openSide(p, url, extra) {
+  var run = p + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
+  side[p] = { run: run, seen: Date.now(), url: url, extra: extra };
+  if (!N) return;
+  N.sideOpen(p, url, 'window.__scCfg=' + JSON.stringify(Object.assign({ run: run }, extra)) + ';' + $('side-' + p).textContent, SKIP[p] || '');
+}
+function closeSide(p) { delete side[p]; if (N) N.sideClose(p); }
+var OPEN = {
+  kick: function (page) {
+    var slug = cfg.kick.toLowerCase().replace(/^@/, '').replace(/[^a-z0-9_-]/g, '');
+    if (!slug) return setState('kick', 'bad', 'no name set');
+    var known = KICK_ROOMS[slug] || {};
+    openSide('kick', 'https://kick.com' + (page === 2 ? '/popout/' + slug + '/chat' : '/api/v2/channels/' + slug), { slug: slug, room: known.room, chan: known.chan, page: page || 1 });
+  },
+  youtube: function (page) {
+    var name = cfg.youtube.replace(/^@/, '').trim();
+    if (!name) return setState('youtube', 'bad', 'no name set');
+    openSide('youtube', 'https://www.youtube.com' + (page === 2 ? '/t/terms' : '/robots.txt'), { name: name, page: page || 1 });
+  },
+  tiktok: function () {
+    var name = cfg.tiktok.replace(/^@/, '').trim().toLowerCase();
+    if (!name) return setState('tiktok', 'bad', 'no name set');
+    openSide('tiktok', 'https://www.tiktok.com/@' + encodeURIComponent(name) + '/live', { name: name, page: 1 });
+  }
+};
+function startSide(p, page) {
+  if (asleep) return;
+  if (!cfg[p]) { closeSide(p); setState(p, 'bad', 'no name set'); return; }
+  counts[p] = new FollowCounter();
+  setState(p, 'wait', 'connecting');
+  OPEN[p](page);
+}
+function fromSide(p, json) {
+  var o; try { o = JSON.parse(json); } catch (e) { return; }
+  var s = side[p]; if (!s || o.run !== s.run) return;
+  s.seen = Date.now();
+  if (o.t === 'state') {
+    setState(p, o.s, o.note);
+    // If the light page can't get through after a few tries, use the site's normal page instead.
+    if (o.fails === 4 && p !== 'tiktok') { var pg = s.extra.page === 1 ? 2 : 1; setTimeout(function () { if (side[p] === s) startSide(p, pg); }, 500); }
+  } else if (o.t === 'info') {
+    if (o.count !== undefined) popFollow(p, counts[p].see(+o.count));
+  } else if (o.t === 'ev' && p === 'kick') fromKick(o.e, o.d).forEach(function (x) { take('kick', x); });
+  else take(p, o);
+}
+/** The hidden page itself didn't load: not found, or no internet. */
+function sideError(p, code) {
+  var s = side[p]; if (!s) return;
+  s.seen = Date.now();
+  if (code === 404) { setState(p, 'bad', 'no channel called ' + cfg[p]); setTimeout(function () { if (side[p] === s) startSide(p); }, 300000); return; }
+  s.errors = (s.errors || 0) + 1;
+  setState(p, 'wait', code > 0 ? 'blocked for now (' + code + ')' : 'no internet');
+  setTimeout(function () { if (side[p] === s) startSide(p, code > 0 && s.extra.page === 1 ? 2 : 1); }, 20000);
+}
+setInterval(function () {
+  ['kick', 'youtube', 'tiktok'].forEach(function (p) { if (side[p] && Date.now() - side[p].seen > 100000) startSide(p, side[p].extra.page === 1 ? 2 : 1); });
+}, 15000);
+
+/* ---------- settings, all with the remote ---------- */
+var SIZES = ['', 'Small', 'Medium', 'Large', 'Extra large'], POPS = ['Off', 'Subs only', 'Subs and follows'];
+var menuAt = 0, info = {}, updateNote = '';
+try { info = JSON.parse(N ? N.info() : '{}'); } catch (e) {}
+
+function nameRow(p) {
+  return { name: PLATFORM[p] + ' name', value: function () { return cfg[p] || 'Not set'; }, ok: function () {
+    if (N) N.askText(p, 'Your ' + PLATFORM[p] + ' name', cfg[p]);
+  } };
+}
+function step(key, by, lo, hi) { var v = cfg[key] + by; cfg[key] = v > hi ? lo : v < lo ? hi : v; }
+var ITEMS = [
+  { name: 'Text size', value: function () { return SIZES[cfg.size]; }, go: function (d) { step('size', d, 1, 4); look(); } },
+  { name: 'Spam filter', value: function () { return cfg.filter ? 'On' : 'Off'; }, go: function () { cfg.filter = !cfg.filter; } },
+  { name: 'Pop-ups', value: function () { return POPS[cfg.pops]; }, go: function (d) { step('pops', d, 0, 2); } },
+  { name: 'Try a pop-up', value: function () { return 'Press OK'; }, ok: function () {
+    closeMenu();
+    bigQ.push({ kind: 'sub', p: 'twitch', name: 'Test sub', months: 3 }); nextBig();
+    setTimeout(function () { folQ.push({ p: 'kick', n: 1, name: 'Test follow' }); nextFollow(); }, 9500);
+  } },
+  nameRow('twitch'), nameRow('kick'), nameRow('youtube'), nameRow('tiktok'),
+  { name: 'Updates', value: function () { return updateNote || (hasAddress() ? 'Version ' + VERSION : 'Set up'); }, ok: function () {
+    if (!N) return;
+    if (!hasAddress()) { N.askText('updates', 'GitHub name to get updates from', ''); return; }
+    if (shellReady) { N.installShell(); return; }
+    updateNote = 'Checking'; N.checkUpdate(); drawMenu();
+  } }
+];
+function hasAddress() { return !!(info.address || cfg.updates); }
+function look() { document.body.dataset.size = cfg.size; feed.scrollTop = feed.scrollHeight; }
+function drawMenu() {
+  if ($('menu').hidden) return;
+  var box = $('rows'); box.textContent = '';
+  ITEMS.forEach(function (it, i) { var r = el('div', 'row' + (i === menuAt ? ' at' : '')); r.appendChild(el('span', '', it.name)); r.appendChild(el('i', '', it.value())); box.appendChild(r); });
+}
+function openMenu() { $('menu').hidden = false; menuAt = 0; updateNote = ''; drawMenu(); }
+function closeMenu() { $('menu').hidden = true; }
+var scrolled = false, toastT;
+function toast(t) { var b = $('toast'); b.textContent = t; b.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { b.classList.remove('on'); }, 5000); }
+
+function key(k) {
+  if (!$('menu').hidden) {
+    var it = ITEMS[menuAt];
+    if (k === 'up' || k === 'down') menuAt = (menuAt + (k === 'up' ? -1 : 1) + ITEMS.length) % ITEMS.length;
+    else if (k === 'left' || k === 'right') { if (it.go) { it.go(k === 'left' ? -1 : 1); saveCfg(); } }
+    else if (k === 'ok') { if (it.go) { it.go(1); saveCfg(); } else it.ok(); }
+    else if (k === 'back' || k === 'menu') { closeMenu(); return true; }
+    drawMenu(); return true;
+  }
+  if (k === 'ok' || k === 'menu') { openMenu(); return true; }
+  if (k === 'up' || k === 'down') {
+    feed.scrollTop += (k === 'up' ? -0.55 : 0.55) * feed.clientHeight;
+    scrolled = !atEnd(); return true;
+  }
+  if (k === 'back' && scrolled) { feed.scrollTop = feed.scrollHeight; scrolled = false; return true; }
+  return false;                                   // nothing open, so Back leaves the app
+}
+
+/* ---------- what the Android part calls ---------- */
+var asleep = false, shellReady = false;
+function startAll() { startTwitch(); ['kick', 'youtube', 'tiktok'].forEach(function (p) { startSide(p); }); }
+window.App = {
+  key: key, side: fromSide, sideError: sideError,
+  text: function (p, v) {
+    if (p === 'updates') {
+      v = String(v || '').trim().replace(/^@/, ''); if (!/^[a-z0-9-]{1,39}$/i.test(v)) return;
+      cfg.updates = v; saveCfg(); N.save('address', 'https://raw.githubusercontent.com/' + v + '/stream-chat-tv/main/');
+      updateNote = 'Checking'; drawMenu(); N.checkUpdate(); return;
+    }
+    if (v === null || ORDER.indexOf(p) < 0) return;
+    v = String(v).trim(); if (v === cfg[p]) return;
+    cfg[p] = v; saveCfg(); drawMenu();
+    if (p === 'twitch') { tw.fails = 0; startTwitch(); } else startSide(p);
+  },
+  update: function (o) {
+    if (o.s === 'shell') { shellReady = true; updateNote = 'Press OK to install'; toast('A bigger update is ready. Press OK, then choose Updates.'); }
+    else updateNote = o.s === 'none' ? 'Up to date' : o.s === 'new' ? 'Installing' : o.s === 'off' ? 'Not set up yet' : "Couldn't check";
+    drawMenu();
+  },
+  sleep: function () { asleep = true; tw.run++; if (tw.ws) { tw.ws.onclose = null; tw.ws.close(); tw.ws = null; } clearTimeout(tw.quiet); ['kick', 'youtube', 'tiktok'].forEach(closeSide); },
+  wake: function () { if (!asleep) return; asleep = false; startAll(); }
+};
+
+look(); drawStatus(); startAll();
+if (N) N.booted(VERSION);
+if (info.updated) toast('Updated to version ' + VERSION + (info.note ? ': ' + info.note : ''));
+
+</script>
+</body>
+</html>

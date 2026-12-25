@@ -1,0 +1,8 @@
+screen.version=1
+screen.file=app-1.html
+screen.sha256=26b3e45d88006f2b8990acfe6fb9adfdcf85d9c7c5b17bf0f4d8b3a5d7a03e3e
+screen.needs=1
+screen.note=First version
+app.version=1
+app.file=tv.apk
+app.sha256=ffa7678f0293884930a87d3178d6a65933ede8058d7d2666bd735d2bf3483ff5
