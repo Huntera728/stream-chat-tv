@@ -28,9 +28,9 @@ body[data-size="4"]{--fs:4.2vw}
 .tiktok{--c:var(--tiktok);--on:#07070d}
 
 /* ---- the feed: newest at the bottom, inside the TV-safe area ---- */
-#feed{position:absolute;left:4vw;right:4vw;top:0;bottom:4.5vh;overflow:hidden;
+#feed{position:absolute;left:4vw;right:4vw;top:12vh;bottom:4.5vh;overflow:hidden;
   display:flex;flex-direction:column}
-#feed::before{content:"";flex:1 0 5vh}
+#feed::before{content:"";flex:1 0 1.5vh}
 .m{display:grid;grid-template-columns:4.7em 1fr;padding:.17em 0;flex:none;opacity:.74}
 .m:nth-last-child(-n+5){opacity:1}
 .tag{font:400 .62em/1.72 "Russo One",Roboto,sans-serif;width:6.2em;height:1.72em;margin-top:.2em;
@@ -43,8 +43,18 @@ body[data-size="4"]{--fs:4.2vw}
 .m.note .say{color:var(--soft)}
 .m.note .who{color:var(--gold)}
 
+/* ---- viewers, top right ---- */
+#views{position:absolute;left:0;right:0;top:0;height:12vh;padding:3.6vh 4vw 0;display:flex;align-items:center;justify-content:flex-end;
+  background:var(--ink);font-size:2.2vw;line-height:1;white-space:nowrap}
+#views .one{display:flex;align-items:center;margin-right:.77em}
+#views .num{font-weight:800;color:#fff;margin-right:.38em}
+#views .tag{margin-top:0;font-size:.6em}
+#views .none{opacity:.5}
+#views .all{font-weight:600;color:var(--soft);padding-left:.77em;border-left:.18vw solid var(--line)}
+#views .all b{font:400 1.5em/1 "Russo One",Roboto,sans-serif;color:#fff;margin-right:.15em;vertical-align:-.08em}
+
 /* ---- before the first message ---- */
-#empty{position:absolute;left:8vw;right:8vw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+#empty{position:absolute;left:8vw;right:8vw;top:10vh;bottom:0;display:flex;flex-direction:column;justify-content:center}
 #empty h1{font:400 5.4vw/1.1 "Russo One",Roboto,sans-serif;color:#fff;margin-bottom:.55em}
 .src{display:flex;align-items:center;font-size:2.6vw;padding:.42em 0;color:var(--soft)}
 .src b{font:400 .8em/1.8 "Russo One",Roboto,sans-serif;width:6.2em;text-align:center;border-radius:.28em;
@@ -53,13 +63,13 @@ body[data-size="4"]{--fs:4.2vw}
 #hint{margin-top:1.6em;font-size:2vw;color:var(--soft)}
 
 /* ---- small line that only shows while something isn't connected ---- */
-#status{position:absolute;right:4vw;top:4vh;display:flex;flex-direction:column;align-items:flex-end}
+#status{position:absolute;right:4vw;top:13.5vh;display:flex;flex-direction:column;align-items:flex-end}
 #status div{font-size:1.75vw;line-height:1.3;color:var(--text);background:var(--panel);border-radius:.4em;
   padding:.35em .8em .35em .6em;margin-bottom:.4em;display:flex;align-items:center}
 #status div::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:.6em}
 
 /* ---- follow: small and quiet, in the corner ---- */
-#follow{position:absolute;right:4vw;top:4vh;font-size:2vw;line-height:1.3;color:var(--text);background:var(--panel);
+#follow{position:absolute;right:4vw;top:13.5vh;font-size:2vw;line-height:1.3;color:var(--text);background:var(--panel);
   border:.12em solid var(--line);border-radius:2em;padding:.45em 1.1em .45em .8em;display:flex;align-items:center;
   opacity:0;transform:translateY(-1vh);transition:opacity .35s,transform .35s;z-index:3}
 #follow::before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--c);margin-right:.65em}
@@ -98,6 +108,7 @@ body[data-size="4"]{--fs:4.2vw}
   <div id="sources"></div>
   <div id="hint">Press OK on the remote for settings.</div>
 </div>
+<div id="views"></div>
 <div id="status"></div>
 <div id="follow"></div>
 <div id="big"></div>
@@ -126,6 +137,7 @@ body[data-size="4"]{--fs:4.2vw}
     if (!j || !j.chatroom) return;
     room = j.chatroom.id; chan = j.id;
     post({ t: 'info', room: room, chan: chan, count: j.followers_count, live: !!j.livestream });
+    post({ t: 'views', n: j.livestream ? +j.livestream.viewer_count || 0 : 0 });
   }
   info(first);
 
@@ -201,7 +213,7 @@ body[data-size="4"]{--fs:4.2vw}
     fetch('/api/v2/channels/' + encodeURIComponent(C.slug), { cache: 'no-store', headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; }).then(info).catch(function () {});
   }
-  setInterval(count, 45000);
+  setInterval(count, 30000);
   setInterval(function () { post({ t: 'hb' }); }, 20000);
   if (!room) fetch('/api/v2/channels/' + encodeURIComponent(C.slug)).then(function (r) { return r.json(); }).then(info).then(connect, connect);
   else connect();
@@ -236,6 +248,7 @@ body[data-size="4"]{--fs:4.2vw}
   var at = '/@' + encodeURIComponent(C.name.replace(/^@/, '')), seen = {}, order = [], fails = 0;
 
   function look() {
+    video = null;
     get(at + '/live').then(function (h) {
       var v = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(h);
       var live = /"isLive(?:Now)?"\s*:\s*true/.test(h), soon = /"isUpcoming"\s*:\s*true/.test(h);
@@ -265,17 +278,33 @@ body[data-size="4"]{--fs:4.2vw}
       if (!r) { post({ t: 'state', s: 'wait', note: 'chat is turned off on this stream' }); setTimeout(look, 60000); return; }
       // The first view is "Top chat", which leaves messages out. The second one in the menu has them all.
       var all; try { all = r.header.liveChatHeaderRenderer.viewSelector.sortFilterSubMenuRenderer.subMenuItems[1].continuation.reloadContinuationData.continuation; } catch (e) {}
-      if (!all) return begin(h, r);
+      if (!all) return begin(h, r, id);
       return get('/live_chat?continuation=' + encodeURIComponent(all)).then(function (h2) {
-        var r2 = room(h2); return begin(r2 ? h2 : h, r2 || r);
-      }, function () { return begin(h, r); });
+        var r2 = room(h2); return begin(r2 ? h2 : h, r2 || r, id);
+      }, function () { return begin(h, r, id); });
     });
   }
-  function begin(h, r) {
+  // How many are watching: YouTube's own small "what's changed" call, or the video page if that fails.
+  var video = null, about = null;
+  function watching() {
+    if (!video) return;
+    var v = video;
+    fetch('/youtubei/v1/updated_metadata?prettyPrint=false', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ context: about, videoId: v }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var n = viewers(t); if (n === null) throw 0; return n; })
+      .catch(function () { return get('/watch?v=' + v).then(viewers); })
+      .then(function (n) { if (video === v) post({ t: 'views', n: n }); }).catch(function () {});
+  }
+  function viewers(t) {
+    var m = /"originalViewCount"\s*:\s*"(\d+)"/.exec(t) || /"([\d,]+) watching now"/.exec(t) || /"text"\s*:\s*"([\d,]+)"\s*\}\s*,\s*\{\s*"text"\s*:\s*" watching/.exec(t);
+    return m ? +m[1].replace(/,/g, '') : null;
+  }
+  setInterval(watching, 30000);
+  function begin(h, r, id) {
     var ctx = grab(h, '"INNERTUBE_CONTEXT"'), key = (/"INNERTUBE_API_KEY"\s*:\s*"([^"]+)"/.exec(h) || [])[1], c = next(r.continuations);
     if (!ctx || !c) throw new Error('chat page changed');
     act((r.actions || []).slice(-15), true);
     fails = 0; post({ t: 'state', s: 'on' });
+    video = id; about = ctx; watching();
     poll(ctx, key, c);
   }
   function poll(ctx, key, c) {
@@ -362,6 +391,22 @@ body[data-size="4"]{--fs:4.2vw}
   look();
 })();
 </script>
+<script type="text/plain" id="side-twviews">/* Twitch only tells signed-in apps how many people are watching, so this asks DecAPI, a free public
+   service many stream bots use. It's only ever sent the channel name. */
+(function () {
+  var C = window.__scCfg;
+  if (!C || window.__scRun === C.run) return;
+  window.__scRun = C.run;
+  function tell(text) {
+    var t = String(text || '').trim(), n = /^[\d,]+$/.test(t) ? +t.replace(/,/g, '') : /offline/i.test(t) ? 0 : null;
+    try { StreamChatSide.post(JSON.stringify({ run: C.run, t: 'views', n: n })); } catch (e) {}
+  }
+  tell(document.body && (document.body.innerText || document.body.textContent));
+  setInterval(function () {
+    fetch(location.href, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(tell).catch(function () { tell(''); });
+  }, 30000);
+})();
+</script>
 <script type="text/plain" id="side-tiktok">/* Runs inside your own TikTok LIVE page, hidden, with the video stopped. TikTok has no open chat
    connection, so this reads the messages the page shows to anyone watching. No sign-in. */
 (function () {
@@ -438,11 +483,17 @@ body[data-size="4"]{--fs:4.2vw}
     var ld; try { ld = (window.SIGI_STATE || JSON.parse(document.getElementById('SIGI_STATE').textContent)).LiveRoom.liveRoomUserInfo.liveRoom.status; } catch (e) {}
     return ld;
   }
+  function people() {
+    var e = document.querySelector('[data-e2e="live-people-count"]'), m = /([\d.,]+)\s*([KMB])?/i.exec(e ? e.textContent : '');
+    if (m) return m[2] ? Math.round(parseFloat(m[1].replace(',', '.')) * { K: 1e3, M: 1e6, B: 1e9 }[m[2].toUpperCase()]) : +m[1].replace(/[.,]/g, '');
+    try { return +(window.SIGI_STATE || JSON.parse(document.getElementById('SIGI_STATE').textContent)).LiveRoom.liveRoomUserInfo.liveRoom.liveRoomStats.userCount; } catch (x) { return null; }
+  }
   var waited = 0;
   setInterval(function () {
     post({ t: 'hb' });
     if (!mine()) { state('off'); return later(); }
     if (got || document.querySelector(ROW)) { state('on'); }
+    if (last === 'on') post({ t: 'views', n: people() });
     var words = (document.body.innerText || '').slice(0, 20000), age = Date.now() - began;
     if (status() === 4 || /LIVE has ended/i.test(words)) { state('off'); return later(); }
     if (got) return;
@@ -456,7 +507,7 @@ body[data-size="4"]{--fs:4.2vw}
 })();
 </script>
 <script>
-var VERSION = 1;
+var VERSION = 2;
 /* Plain functions with no page or network in them, so they can be tested on their own. */
 
 /* ---------- spam filter: links and repeated messages ---------- */
@@ -665,7 +716,23 @@ function FollowCounter() {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { hasLink: hasLink, plain: plain, SpamFilter: SpamFilter, parseIrc: parseIrc, twitchParts: twitchParts, fromTwitch: fromTwitch, kickParts: kickParts, fromKick: fromKick, alertWords: alertWords, followWords: followWords, AlertGate: AlertGate, FollowCounter: FollowCounter };
+/* ---------- viewers ---------- */
+/** The numbers for the top corner. A site that isn't live counts as 0, and one that can't be read shows a dash. */
+function short(n) {
+  if (n >= 999950) return (n / 1e6).toFixed(1).replace('.0', '') + 'M';
+  if (n >= 100000) return Math.floor(n / 1e3) + 'K';
+  return n >= 10000 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : n.toLocaleString('en-US');
+}
+function viewerLine(order, seen, now) {
+  var total = 0, items = order.map(function (p) {
+    var v = seen[p], n = v && v.n !== null && now - v.at < 200000 ? v.n : null;
+    total += n || 0;
+    return { p: p, text: '\u201c' + (n === null ? '\u2013' : short(n)) + '\u201d', on: n > 0 };
+  });
+  return { items: items, total: short(total), words: total === 1 ? 'live viewer' : 'live viewers' };
+}
+
+if (typeof module !== 'undefined') module.exports = { hasLink: hasLink, plain: plain, SpamFilter: SpamFilter, parseIrc: parseIrc, twitchParts: twitchParts, fromTwitch: fromTwitch, kickParts: kickParts, fromKick: fromKick, alertWords: alertWords, followWords: followWords, AlertGate: AlertGate, FollowCounter: FollowCounter, viewerLine: viewerLine, short: short };
 
 /* The app itself: the feed, the pop-ups, the settings and the connections.
    Native (the small Android part) gives it hidden pages, a keyboard, saved settings and updates. */
@@ -770,7 +837,7 @@ function nextFollow() {
 /* ---------- connection status ---------- */
 var st = {}, started = Date.now();
 ORDER.forEach(function (p) { st[p] = { s: 'wait', note: 'connecting' }; });
-function setState(p, s, note) { st[p] = { s: s, note: note || '' }; drawStatus(); }
+function setState(p, s, note) { st[p] = { s: s, note: note || '' }; if (s === 'off') setViews(p, 0); drawStatus(); }
 function stateWords(p) {
   var x = st[p], n = PLATFORM[p];
   if (!cfg[p]) return 'no name set';
@@ -791,6 +858,22 @@ function drawStatus() {
     small.appendChild(el('div', p, PLATFORM[p] + ': ' + stateWords(p)));
   });
 }
+
+/* ---------- viewers, top right: each app's number in quotes, then everyone together ---------- */
+var seen = {};
+function setViews(p, n) { seen[p] = { n: typeof n === 'number' && n >= 0 ? n : null, at: Date.now() }; drawViews(); }
+function drawViews() {
+  var v = viewerLine(ORDER.filter(function (p) { return cfg[p]; }), seen, Date.now()), box = $('views'); box.textContent = '';
+  v.items.forEach(function (i) {
+    var s = el('span', 'one ' + i.p + (i.on ? '' : ' none')); s.appendChild(el('b', 'num', i.text)); s.appendChild(el('b', 'tag', PLATFORM[i.p])); box.appendChild(s);
+  });
+  var all = el('span', 'all'); all.appendChild(el('b', '', v.total)); all.appendChild(document.createTextNode(' ' + v.words)); box.appendChild(all);
+  // If the numbers get so big that the line won't fit, shrink the whole line until it does.
+  box.style.fontSize = '';
+  var wide = all.getBoundingClientRect().right - box.firstElementChild.getBoundingClientRect().left, room = innerWidth * .92;
+  if (wide > room) box.style.fontSize = 2.2 * room / wide * .99 + 'vw';
+}
+setInterval(drawViews, 30000);
 
 /* ---------- Twitch: a direct connection ---------- */
 var tw = { ws: null, run: 0, fails: 0, quiet: null };
@@ -834,7 +917,7 @@ function startTwitch() {
 }
 
 /* ---------- Kick, YouTube, TikTok: each one runs in its own small hidden page ---------- */
-var counts = {}, side = {};
+var counts = {}, side = {}, SIDES = ['kick', 'youtube', 'tiktok', 'twviews'];
 // TikTok's page also wants to download the video. Chat doesn't need it, so those requests are skipped.
 var SKIP = { tiktok: '\\.(flv|m3u8|mp4|ts)(\\?|$)|/stage/stream-|//pull-' };
 function openSide(p, url, extra) {
@@ -856,6 +939,10 @@ var OPEN = {
     if (!name) return setState('youtube', 'bad', 'no name set');
     openSide('youtube', 'https://www.youtube.com' + (page === 2 ? '/t/terms' : '/robots.txt'), { name: name, page: page || 1 });
   },
+  twviews: function () {
+    var name = cfg.twitch.toLowerCase().replace(/[^a-z0-9_]/g, '');
+    if (name) openSide('twviews', 'https://decapi.me/twitch/viewercount/' + name, { page: 1 });
+  },
   tiktok: function () {
     var name = cfg.tiktok.replace(/^@/, '').trim().toLowerCase();
     if (!name) return setState('tiktok', 'bad', 'no name set');
@@ -864,6 +951,7 @@ var OPEN = {
 };
 function startSide(p, page) {
   if (asleep) return;
+  if (p === 'twviews') { closeSide(p); OPEN.twviews(); return; }
   if (!cfg[p]) { closeSide(p); setState(p, 'bad', 'no name set'); return; }
   counts[p] = new FollowCounter();
   setState(p, 'wait', 'connecting');
@@ -873,7 +961,8 @@ function fromSide(p, json) {
   var o; try { o = JSON.parse(json); } catch (e) { return; }
   var s = side[p]; if (!s || o.run !== s.run) return;
   s.seen = Date.now();
-  if (o.t === 'state') {
+  if (o.t === 'views') setViews(p === 'twviews' ? 'twitch' : p, o.n);
+  else if (o.t === 'state') {
     setState(p, o.s, o.note);
     // If the light page can't get through after a few tries, use the site's normal page instead.
     if (o.fails === 4 && p !== 'tiktok') { var pg = s.extra.page === 1 ? 2 : 1; setTimeout(function () { if (side[p] === s) startSide(p, pg); }, 500); }
@@ -886,13 +975,14 @@ function fromSide(p, json) {
 function sideError(p, code) {
   var s = side[p]; if (!s) return;
   s.seen = Date.now();
+  if (p === 'twviews') { setViews('twitch', null); setTimeout(function () { if (side[p] === s) startSide(p); }, 60000); return; }
   if (code === 404) { setState(p, 'bad', 'no channel called ' + cfg[p]); setTimeout(function () { if (side[p] === s) startSide(p); }, 300000); return; }
   s.errors = (s.errors || 0) + 1;
   setState(p, 'wait', code > 0 ? 'blocked for now (' + code + ')' : 'no internet');
   setTimeout(function () { if (side[p] === s) startSide(p, code > 0 && s.extra.page === 1 ? 2 : 1); }, 20000);
 }
 setInterval(function () {
-  ['kick', 'youtube', 'tiktok'].forEach(function (p) { if (side[p] && Date.now() - side[p].seen > 100000) startSide(p, side[p].extra.page === 1 ? 2 : 1); });
+  SIDES.forEach(function (p) { if (side[p] && Date.now() - side[p].seen > 100000) startSide(p, side[p].extra.page === 1 ? 2 : 1); });
 }, 15000);
 
 /* ---------- settings, all with the remote ---------- */
@@ -955,7 +1045,7 @@ function key(k) {
 
 /* ---------- what the Android part calls ---------- */
 var asleep = false, shellReady = false;
-function startAll() { startTwitch(); ['kick', 'youtube', 'tiktok'].forEach(function (p) { startSide(p); }); }
+function startAll() { startTwitch(); SIDES.forEach(function (p) { startSide(p); }); }
 window.App = {
   key: key, side: fromSide, sideError: sideError,
   text: function (p, v) {
@@ -967,18 +1057,19 @@ window.App = {
     if (v === null || ORDER.indexOf(p) < 0) return;
     v = String(v).trim(); if (v === cfg[p]) return;
     cfg[p] = v; saveCfg(); drawMenu();
-    if (p === 'twitch') { tw.fails = 0; startTwitch(); } else startSide(p);
+    delete seen[p]; drawViews();
+    if (p === 'twitch') { tw.fails = 0; startTwitch(); startSide('twviews'); } else startSide(p);
   },
   update: function (o) {
     if (o.s === 'shell') { shellReady = true; updateNote = 'Press OK to install'; toast('A bigger update is ready. Press OK, then choose Updates.'); }
     else updateNote = o.s === 'none' ? 'Up to date' : o.s === 'new' ? 'Installing' : o.s === 'off' ? 'Not set up yet' : "Couldn't check";
     drawMenu();
   },
-  sleep: function () { asleep = true; tw.run++; if (tw.ws) { tw.ws.onclose = null; tw.ws.close(); tw.ws = null; } clearTimeout(tw.quiet); ['kick', 'youtube', 'tiktok'].forEach(closeSide); },
+  sleep: function () { asleep = true; tw.run++; if (tw.ws) { tw.ws.onclose = null; tw.ws.close(); tw.ws = null; } clearTimeout(tw.quiet); SIDES.forEach(closeSide); },
   wake: function () { if (!asleep) return; asleep = false; startAll(); }
 };
 
-look(); drawStatus(); startAll();
+look(); drawStatus(); drawViews(); startAll();
 if (N) N.booted(VERSION);
 if (info.updated) toast('Updated to version ' + VERSION + (info.note ? ': ' + info.note : ''));
 

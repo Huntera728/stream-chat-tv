@@ -40,4 +40,9 @@ eq(L.fromKick('App\\Events\\Whatever', null), []); eq(L.alertWords(L.fromKick('S
 // follower numbers
 let c = new L.FollowCounter(); eq([292, 292, 293, 292, 293, 296].map(x => c.see(x)), [0, 0, 1, 0, 0, 3]); eq([295, 295, 296].map(x => c.see(x)), [0, 0, 1]); eq(c.see(NaN), 0);
 eq(L.followWords('kick', 1), 'New follower on Kick'); eq(L.followWords('youtube', 2), '2 new subscribers on YouTube');
+// viewers
+let v = L.viewerLine(['twitch', 'kick', 'youtube', 'tiktok'], { twitch: { n: 12, at: 0 }, kick: { n: 0, at: 0 }, youtube: { n: null, at: 0 } }, 1000);
+eq([v.items.map(i => i.text), v.total, v.words], [['\u201c12\u201d', '\u201c0\u201d', '\u201c\u2013\u201d', '\u201c\u2013\u201d'], '12', 'live viewers']);
+eq(L.viewerLine(['kick'], { kick: { n: 1, at: 0 } }, 1).words, 'live viewer'); eq(L.viewerLine(['kick'], { kick: { n: 9, at: 0 } }, 500000).items[0].text, '\u201c\u2013\u201d', 'an old number is not shown as current');
+eq([0, 9999, 10000, 12345, 123456, 999949, 999950, 2500000].map(L.short), ['0', '9,999', '10K', '12.3K', '123K', '999K', '1M', '2.5M']);
 console.log(n + ' checks passed');

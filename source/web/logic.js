@@ -206,4 +206,20 @@ function FollowCounter() {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { hasLink: hasLink, plain: plain, SpamFilter: SpamFilter, parseIrc: parseIrc, twitchParts: twitchParts, fromTwitch: fromTwitch, kickParts: kickParts, fromKick: fromKick, alertWords: alertWords, followWords: followWords, AlertGate: AlertGate, FollowCounter: FollowCounter };
+/* ---------- viewers ---------- */
+/** The numbers for the top corner. A site that isn't live counts as 0, and one that can't be read shows a dash. */
+function short(n) {
+  if (n >= 999950) return (n / 1e6).toFixed(1).replace('.0', '') + 'M';
+  if (n >= 100000) return Math.floor(n / 1e3) + 'K';
+  return n >= 10000 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : n.toLocaleString('en-US');
+}
+function viewerLine(order, seen, now) {
+  var total = 0, items = order.map(function (p) {
+    var v = seen[p], n = v && v.n !== null && now - v.at < 200000 ? v.n : null;
+    total += n || 0;
+    return { p: p, text: '\u201c' + (n === null ? '\u2013' : short(n)) + '\u201d', on: n > 0 };
+  });
+  return { items: items, total: short(total), words: total === 1 ? 'live viewer' : 'live viewers' };
+}
+
+if (typeof module !== 'undefined') module.exports = { hasLink: hasLink, plain: plain, SpamFilter: SpamFilter, parseIrc: parseIrc, twitchParts: twitchParts, fromTwitch: fromTwitch, kickParts: kickParts, fromKick: fromKick, alertWords: alertWords, followWords: followWords, AlertGate: AlertGate, FollowCounter: FollowCounter, viewerLine: viewerLine, short: short };

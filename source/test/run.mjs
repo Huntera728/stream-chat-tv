@@ -9,6 +9,7 @@ await S.start(PORT);
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--no-proxy-server', `--host-resolver-rules=MAP * 127.0.0.1:${PORT}`] });
 const ctx = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 960, height: 540 }, deviceScaleFactor: 2 });
 const version = fs.readFileSync('WEB_VERSION', 'utf8').trim(), html = fs.readFileSync(`dist/app-${version}.html`, 'utf8');
+let line_ = Promise.resolve();      // Android does these one at a time, in order, so this does too
 let page, sides = {}, saved = {}, asked = null, booted = 0, skipped = [];
 
 async function sideOpen(name, url, code, skip) {
@@ -26,8 +27,8 @@ async function sideOpen(name, url, code, skip) {
 }
 async function open(info = {}) {
   page = await ctx.newPage(); page.on('pageerror', e => { console.log('  !! PAGE ERROR ' + e.message); process.exitCode = 1; });
-  await page.exposeFunction('__side', sideOpen);
-  await page.exposeFunction('__close', async x => { if (sides[x]) { const p = sides[x]; delete sides[x]; await p.close().catch(() => {}); } });
+  await page.exposeFunction('__side', (...a) => { line_ = line_.then(() => sideOpen(...a)).catch(() => {}); return line_; });
+  await page.exposeFunction('__close', x => { line_ = line_.then(async () => { if (sides[x]) { const p = sides[x]; delete sides[x]; await p.close().catch(() => {}); } }).catch(() => {}); return line_; });
   await page.exposeFunction('__save', (k, v) => { saved[k] = v; }); await page.exposeFunction('__ask', (...a) => { asked = a; }); await page.exposeFunction('__boot', v => { booted = v; });
   await page.addInitScript(([cfg, info]) => { window.Native = { info: () => JSON.stringify(info), booted: v => __boot(v), load: () => cfg, save: (k, v) => __save(k, v),
     sideOpen: (...a) => { __side(...a); }, sideClose: a => { __close(a); }, askText: (...a) => __ask(...a), checkUpdate: () => {}, installShell: () => {} }; }, [saved.cfg || '', info]);
@@ -54,6 +55,11 @@ await until(() => S.ytCont && S.ytCont.startsWith('ALL'), 'YouTube: reads every 
 await until(() => has('YouTube | earlier message from before'), 'YouTube: shows the last few messages from before');
 ok(skipped.length > 0, 'TikTok: the video itself is never downloaded');
 
+console.log('viewers');
+const line = () => page.$eval('#views', e => [...e.querySelectorAll('.one')].map(x => x.querySelector('.num').textContent + ' ' + x.querySelector('.tag').textContent).join('  ') + ' | ' + e.querySelector('.all').textContent);
+await until(async () => await line() === '\u201c12\u201d Twitch  \u201c5\u201d Kick  \u201c1,234\u201d YouTube  \u201c1,200\u201d TikTok | 2,451 live viewers', "each app's number is in quotes on its left, with everyone added up in the corner", 15000);
+ok(await page.evaluate(() => { const r = [...document.querySelectorAll('#views > *')].map(e => e.getBoundingClientRect()), all = r[r.length - 1]; return r.every((x, i) => !i || x.left >= r[i - 1].right) && r[0].left > innerWidth * .04 && Math.abs(all.right - innerWidth * .96) < 2 && r.every(x => x.top > innerHeight * .025 && x.bottom < innerHeight * .12); }), 'the total sits in the top right corner and nothing overlaps');
+await page.bringToFront(); await shot('0-views.png');
 console.log('messages');
 tw('Jake', 'yo that shot was insane'); kick('kickfan22', 'W stream [emote:37226:KEKW]'); S.yt.push(S.ytText('y1', 'MiaPlays', ['nice one ', { emoji: { emojiId: '🔥' } }, { emoji: { emojiId: 'x', isCustomEmoji: true, shortcuts: [':lynx:'], image: { thumbnails: [{ url: 'https://yt3.ggpht.com/a' }] } } }])); await tt('tok_sam', 'hello from tiktok');
 for (const [t, m] of [['Twitch | Jake yo that shot was insane', 'Twitch message'], ['Kick | kickfan22 W stream', 'Kick message'], ['YouTube | MiaPlays nice one 🔥', 'YouTube message'], ['TikTok | tok_sam hello from tiktok', 'TikTok message']]) await until(() => has(t), m);
@@ -102,9 +108,11 @@ S.kick.forEach(w => w.close(3000, 'shutdown')); await until(() => page.$eval('#s
 const joins = () => S.log.filter(x => x.startsWith('twitch join #lynxstv_')).length, had = joins(); S.tw.forEach(w => w.close()); await until(() => joins() > had && S.tw.size === 1, 'Twitch comes back by itself', 12000); S.twitch('PING :tmi.twitch.tv'); await until(() => S.log.includes('twitch pong'), 'and answers when Twitch checks on it');
 S.live.youtube = false; await until(() => page.$eval('#sources', e => e.textContent.includes('YouTubewaiting for your stream to start')), 'YouTube: notices when the stream ends');
 await page.evaluate(() => App.text('twitch', 'nobody_here')); await until(() => page.$eval('#status', e => e.innerText.includes('no channel called nobody_here')), 'a wrong name is explained', 20000); await page.evaluate(() => App.text('twitch', 'LynxsTv_'));
-await page.evaluate(() => App.sleep()); await sleep(600); ok(S.tw.size === 0 && S.kick.size === 0 && Object.keys(sides).length === 0, 'leaving the app closes every connection'); S.live.youtube = true; await page.evaluate(() => App.wake()); await until(() => S.tw.size === 1 && S.kick.size === 1, 'coming back reopens them');
+await page.evaluate(() => App.sleep()); await sleep(1500); ok(S.tw.size === 0 && S.kick.size === 0 && Object.keys(sides).length === 0, 'leaving the app closes every connection'); S.live.youtube = true; await page.evaluate(() => App.wake()); await until(() => S.tw.size === 1 && S.kick.size === 1, 'coming back reopens them');
 // Kick's light page gets blocked: it should switch to the normal chat page
 await page.close(); for (const k in sides) { await sides[k].close(); delete sides[k]; } S.block['kick.com/api/v2/channels/lynxstv'] = 429; S.kick.clear();
-await open({ updated: true, note: 'Bigger text' }); ok(await page.$eval('#toast', e => e.textContent === 'Updated to version ' + VERSION + ': Bigger text'), 'it says when it has updated');
+S.watch = { twitch: 'lynxstv_ is offline', kick: 0, youtube: 1, tiktok: '' }; S.metaOk = false; await open({ updated: true, note: 'Bigger text' }); ok(await page.$eval('#toast', e => e.textContent === 'Updated to version ' + VERSION + ': Bigger text'), 'it says when it has updated');
 await until(() => S.kick.size === 1, 'if one Kick page is blocked, it uses another', 30000);
+await until(async () => await line() === '\u201c0\u201d Twitch  \u201c0\u201d Kick  \u201c1\u201d YouTube  \u201c\u2013\u201d TikTok | 1 live viewer' || await line() === '\u201c0\u201d Twitch  \u201c\u2013\u201d Kick  \u201c1\u201d YouTube  \u201c\u2013\u201d TikTok | 1 live viewer', "offline counts as 0, a number that can't be read is a dash, and YouTube has a backup way", 20000); ok(S.log.includes('yt watch'), 'YouTube used its video page as the backup');
+await page.evaluate(() => { ORDER.forEach(p => setViews(p, 123456)); }); ok(await page.evaluate(() => { const r = [...document.querySelectorAll('#views > *')].map(e => e.getBoundingClientRect()); return r[0].left >= innerWidth * .035 && r[r.length - 1].right <= innerWidth * .965 && r.every((x, i) => !i || x.left >= r[i - 1].right); }), 'even huge numbers fit');
 console.log(n + ' checks passed'); await b.close(); S.srv.close(); process.exit(process.exitCode || 0);

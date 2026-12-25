@@ -3,7 +3,7 @@
     <string name="app_name">Stream Chat</string>
     <string name="update_address" translatable="false">https://raw.githubusercontent.com/Huntera728/stream-chat-tv/main/</string>
     <integer name="app_version">1</integer>
-    <integer name="screen_version">1</integer>
+    <integer name="screen_version">2</integer>
     <style name="App" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
         <item name="android:windowBackground">#07070d</item>
         <item name="android:colorAccent">#ffb21e</item>

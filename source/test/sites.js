@@ -7,7 +7,7 @@ if (!fs.existsSync(dir + '/k.pem')) execFileSync('openssl', ['req', '-x509', '-n
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAHklEQVR42mP8z8BQz0AEYBxVSF+FjEQqZBhVOKoQAE2OCAHV4pOcAAAAAElFTkSuQmCC', 'base64');
 
 const S = module.exports = {
-  log: [], live: { youtube: true, tiktok: true }, followers: 292, subs: 148, ttl: 2699, block: {}, yt: [], ytTimeout: 1000, ytAll: true,
+  log: [], live: { youtube: true, tiktok: true }, followers: 292, subs: 148, watch: { twitch: '12', kick: 5, youtube: 1234, tiktok: '1.2K' }, metaOk: true, ttl: 2699, block: {}, yt: [], ytTimeout: 1000, ytAll: true,
   tw: new Set(), kick: new Set(),
   twitch(line) { S.tw.forEach(w => w.send(line + '\r\n')); },
   kickEvent(ch, event, data) { S.kick.forEach(w => { if (w.subs.has(ch)) w.send(JSON.stringify({ push: { channel: ch, pub: { data: { event, data: JSON.stringify(data) }, tags: { event } } } })); }); },
@@ -70,7 +70,7 @@ function web(q, r) {
     if (/jtvnw|ggpht|files\.kick|tiktokcdn/.test(host)) return p.includes('broken') ? out(404, 'text/plain', '') : out(200, 'image/png', png);
     if (host === 'streamchat.invalid') return out(200, 'text/html', S.home);
     if (host === 'kick.com') {
-      if (p === '/api/v2/channels/lynxstv') { S.log.push('kick info'); return out(200, 'application/json', JSON.stringify({ id: 1773157, slug: 'lynxstv', followers_count: S.followers, livestream: { is_live: true }, chatroom: { id: 1765757 } })); }
+      if (p === '/api/v2/channels/lynxstv') { S.log.push('kick info'); return out(200, 'application/json', JSON.stringify({ id: 1773157, slug: 'lynxstv', followers_count: S.followers, livestream: { is_live: true, viewer_count: S.watch.kick, categories: [{ viewers: 6838 }] }, chatroom: { id: 1765757 } })); }
       if (p.startsWith('/popout/lynxstv')) return out(200, 'text/html', '<!doctype html><title>Kick</title><body>chat');
       return out(404, 'application/json', '{"message":"Not found"}');
     }
@@ -82,11 +82,14 @@ function web(q, r) {
       if (p === '/api/v1/realtime/auth/connection' && /^[0-9a-f-]{36}$/.test(j.client_id)) { const t = 'jwt' + Math.random(); tokens.add(t); return out(200, 'application/json', JSON.stringify({ data: { token: t } }), cors); }
       return out(400, 'application/json', '{}', cors);
     }
+    if (host === 'decapi.me' && p === '/twitch/viewercount/lynxstv_') return out(200, 'text/plain', S.watch.twitch);
     if (host === 'www.youtube.com') {
       if (p === '/robots.txt' || p === '/t/terms') return out(200, 'text/plain', 'User-agent: *');
       if (p === '/@LynxsTv/live') return out(200, 'text/html', S.live.youtube ? '<link rel="canonical" href="https://www.youtube.com/watch?v=AAAAAAAAAAA"><script>{"videoDetails":{"isLive":true}}</script>' : '<link rel="canonical" href="https://www.youtube.com/channel/UCx">');
       if (p === '/@LynxsTv') return out(200, 'text/html', `<script>{"metadataParts":[{"text":{"content":"${S.subs} subscribers"}}]}</script>`);
       if (p === '/live_chat') { S.log.push('yt chat ' + u.search.slice(0, 40)); return u.searchParams.get('continuation') ? out(S.ytAll ? 200 : 500, 'text/html', chatPage([S.ytText('old1', 'earlier', 'message from before')], false)) : out(200, 'text/html', chatPage([], true)); }
+      if (p === '/youtubei/v1/updated_metadata') { const j = JSON.parse(body); S.log.push('yt meta'); return S.metaOk && j.videoId === 'AAAAAAAAAAA' && j.context.client ? out(200, 'application/json', JSON.stringify({ actions: [{ updateViewershipAction: { viewCount: { videoViewCountRenderer: { viewCount: { runs: [{ text: S.watch.youtube.toLocaleString('en-US') }, { text: ' watching now' }] }, isLive: true, originalViewCount: String(S.watch.youtube) } } } }, { updateLikeCount: { n: '99' } }] })) : out(500, 'text/plain', ''); }
+      if (p === '/watch') { S.log.push('yt watch'); return out(200, 'text/html', `<script>{"videoViewCountRenderer":{"isLive":true,"originalViewCount":"${S.watch.youtube}"}}</script>`); }
       if (p === '/youtubei/v1/live_chat/get_live_chat') {
         const j = JSON.parse(body); S.ytCont = j.continuation; if (!j.context || !j.context.client.clientVersion) return out(400, 'text/plain', '');
         if (!S.live.youtube) return out(200, 'application/json', '{"responseContext":{}}');
@@ -96,7 +99,7 @@ function web(q, r) {
       return out(404, 'text/html', '');
     }
     if (host === 'www.tiktok.com' && p === '/@lynxstv/live') return out(200, 'text/html', S.live.tiktok ? `<!doctype html><body><video autoplay muted></video><script>fetch('https://pull-flv-x.tiktokcdn.com/stage/stream-1.flv').catch(()=>{})</script>
-<div data-e2e="chat-room"><div id="list"></div><div class="DivBottomStickyMessageContainer" id="foot"></div></div>` : '<!doctype html><body><div class="H2-Medium text-center">LIVE has ended</div>');
+<div><span data-e2e="live-people-count">${S.watch.tiktok}</span></div><div data-e2e="chat-room"><div id="list"></div><div class="DivBottomStickyMessageContainer" id="foot"></div></div>` : '<!doctype html><body><div class="H2-Medium text-center">LIVE has ended</div>');
     out(404, 'text/html', '');
   });
 }

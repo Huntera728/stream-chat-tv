@@ -74,11 +74,17 @@
     var ld; try { ld = (window.SIGI_STATE || JSON.parse(document.getElementById('SIGI_STATE').textContent)).LiveRoom.liveRoomUserInfo.liveRoom.status; } catch (e) {}
     return ld;
   }
+  function people() {
+    var e = document.querySelector('[data-e2e="live-people-count"]'), m = /([\d.,]+)\s*([KMB])?/i.exec(e ? e.textContent : '');
+    if (m) return m[2] ? Math.round(parseFloat(m[1].replace(',', '.')) * { K: 1e3, M: 1e6, B: 1e9 }[m[2].toUpperCase()]) : +m[1].replace(/[.,]/g, '');
+    try { return +(window.SIGI_STATE || JSON.parse(document.getElementById('SIGI_STATE').textContent)).LiveRoom.liveRoomUserInfo.liveRoom.liveRoomStats.userCount; } catch (x) { return null; }
+  }
   var waited = 0;
   setInterval(function () {
     post({ t: 'hb' });
     if (!mine()) { state('off'); return later(); }
     if (got || document.querySelector(ROW)) { state('on'); }
+    if (last === 'on') post({ t: 'views', n: people() });
     var words = (document.body.innerText || '').slice(0, 20000), age = Date.now() - began;
     if (status() === 4 || /LIVE has ended/i.test(words)) { state('off'); return later(); }
     if (got) return;

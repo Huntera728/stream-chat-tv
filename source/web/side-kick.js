@@ -17,6 +17,7 @@
     if (!j || !j.chatroom) return;
     room = j.chatroom.id; chan = j.id;
     post({ t: 'info', room: room, chan: chan, count: j.followers_count, live: !!j.livestream });
+    post({ t: 'views', n: j.livestream ? +j.livestream.viewer_count || 0 : 0 });
   }
   info(first);
 
@@ -92,7 +93,7 @@
     fetch('/api/v2/channels/' + encodeURIComponent(C.slug), { cache: 'no-store', headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; }).then(info).catch(function () {});
   }
-  setInterval(count, 45000);
+  setInterval(count, 30000);
   setInterval(function () { post({ t: 'hb' }); }, 20000);
   if (!room) fetch('/api/v2/channels/' + encodeURIComponent(C.slug)).then(function (r) { return r.json(); }).then(info).then(connect, connect);
   else connect();

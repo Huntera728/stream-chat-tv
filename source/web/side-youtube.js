@@ -27,6 +27,7 @@
   var at = '/@' + encodeURIComponent(C.name.replace(/^@/, '')), seen = {}, order = [], fails = 0;
 
   function look() {
+    video = null;
     get(at + '/live').then(function (h) {
       var v = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(h);
       var live = /"isLive(?:Now)?"\s*:\s*true/.test(h), soon = /"isUpcoming"\s*:\s*true/.test(h);
@@ -56,17 +57,33 @@
       if (!r) { post({ t: 'state', s: 'wait', note: 'chat is turned off on this stream' }); setTimeout(look, 60000); return; }
       // The first view is "Top chat", which leaves messages out. The second one in the menu has them all.
       var all; try { all = r.header.liveChatHeaderRenderer.viewSelector.sortFilterSubMenuRenderer.subMenuItems[1].continuation.reloadContinuationData.continuation; } catch (e) {}
-      if (!all) return begin(h, r);
+      if (!all) return begin(h, r, id);
       return get('/live_chat?continuation=' + encodeURIComponent(all)).then(function (h2) {
-        var r2 = room(h2); return begin(r2 ? h2 : h, r2 || r);
-      }, function () { return begin(h, r); });
+        var r2 = room(h2); return begin(r2 ? h2 : h, r2 || r, id);
+      }, function () { return begin(h, r, id); });
     });
   }
-  function begin(h, r) {
+  // How many are watching: YouTube's own small "what's changed" call, or the video page if that fails.
+  var video = null, about = null;
+  function watching() {
+    if (!video) return;
+    var v = video;
+    fetch('/youtubei/v1/updated_metadata?prettyPrint=false', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ context: about, videoId: v }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var n = viewers(t); if (n === null) throw 0; return n; })
+      .catch(function () { return get('/watch?v=' + v).then(viewers); })
+      .then(function (n) { if (video === v) post({ t: 'views', n: n }); }).catch(function () {});
+  }
+  function viewers(t) {
+    var m = /"originalViewCount"\s*:\s*"(\d+)"/.exec(t) || /"([\d,]+) watching now"/.exec(t) || /"text"\s*:\s*"([\d,]+)"\s*\}\s*,\s*\{\s*"text"\s*:\s*" watching/.exec(t);
+    return m ? +m[1].replace(/,/g, '') : null;
+  }
+  setInterval(watching, 30000);
+  function begin(h, r, id) {
     var ctx = grab(h, '"INNERTUBE_CONTEXT"'), key = (/"INNERTUBE_API_KEY"\s*:\s*"([^"]+)"/.exec(h) || [])[1], c = next(r.continuations);
     if (!ctx || !c) throw new Error('chat page changed');
     act((r.actions || []).slice(-15), true);
     fails = 0; post({ t: 'state', s: 'on' });
+    video = id; about = ctx; watching();
     poll(ctx, key, c);
   }
   function poll(ctx, key, c) {
